@@ -46,6 +46,9 @@ importers:
       cache-manager:
         specifier: ^7.2.9
         version: 7.2.9
+      cloudinary:
+        specifier: ^2.11.0
+        version: 2.11.0
       ejs:
         specifier: ^7.0.2
         version: 7.0.2
@@ -79,6 +82,9 @@ importers:
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
+      streamifier:
+        specifier: ^0.1.1
+        version: 0.1.1
       typeorm:
         specifier: ^1.1.2
         version: 1.1.2(babel-plugin-macros@3.1.0)(ioredis@6.0.0(supports-color@8.1.1))(mongodb@7.7.0)(pg@8.23.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.5)(typescript@6.0.3))
@@ -155,6 +161,9 @@ importers:
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.5
+      '@types/streamifier':
+        specifier: ^0.1.2
+        version: 0.1.2
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -3470,6 +3479,12 @@ packages:
         integrity: sha512-9aEbYZ3TbYMznPdcdr3SmIrLXwC/AKZXQeCf9Pgao5CKb8CyHuEX5jzWPTkvregvhRJHcpRO6BFoGW9ycaOkYw==,
       }
 
+  '@types/streamifier@0.1.2':
+    resolution:
+      {
+        integrity: sha512-W53GwxY5Tunz3JUoP1YWDidrAadenSZKOBKMRl6RO3yThOFd03w7yx3HypI8ABGuUCGDHCHUml/5e45FWRt1TQ==,
+      }
+
   '@types/webidl-conversions@7.0.3':
     resolution:
       {
@@ -4572,6 +4587,13 @@ packages:
         integrity: sha512-JQHZ2QMW6l3aH/j6xCqQThY/9OH4D/9ls34cgkUBiEeocRTU04tHfKPBsUK1PqZCUQM7GiA0IIXJSuXHI64Kbg==,
       }
     engines: { node: '>=0.8' }
+
+  cloudinary@2.11.0:
+    resolution:
+      {
+        integrity: sha512-o2pAkDDqrzPFE/mn9GCfFjBIGQmPs++Ts6rtkFl4vY528DNHiMovKWjH16HBjeGa9iwI7eAad24aWN2emT0aww==,
+      }
+    engines: { node: '>=9' }
 
   cluster-key-slot@1.1.1:
     resolution:
@@ -7022,6 +7044,12 @@ packages:
         integrity: sha512-xfBaXQd9ryd9dlSDvnvI0lvxfLJlYAZzXomUYzLKtUeOQvOP5piqAWuGtrhWeqaXK9hhoM/iyJc5AV+XfsX3HQ==,
       }
 
+  lodash@4.18.1:
+    resolution:
+      {
+        integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==,
+      }
+
   log-symbols@4.1.0:
     resolution:
       {
@@ -9140,6 +9168,13 @@ packages:
       {
         integrity: sha512-bJ/HgKq41nlKvlhccD5kaCr/P+Hu0wPNKPJOH7en+YrJu/9EgqUF+88w5Jb6KNcjOFMhfX4B2asfeAtIGuHObQ==,
       }
+
+  streamifier@0.1.1:
+    resolution:
+      {
+        integrity: sha512-zDgl+muIlWzXNsXeyUfOk9dChMjlpkq0DRsxujtYPgyJ676yQ8jEm6zzaaWHFDg5BNcLuif0eD2MTyJdZqXpdg==,
+      }
+    engines: { node: '>=0.10' }
 
   streamsearch@1.1.0:
     resolution:
@@ -12703,6 +12738,10 @@ snapshots:
 
   '@types/stack-utils@2.0.3': {}
 
+  '@types/streamifier@0.1.2':
+    dependencies:
+      '@types/node': 26.6.5
+
   '@types/webidl-conversions@7.0.3': {}
 
   '@types/whatwg-url@13.0.0':
@@ -13378,6 +13417,10 @@ snapshots:
       shallow-clone: 3.0.1
 
   clone@1.0.4: {}
+
+  cloudinary@2.11.0:
+    dependencies:
+      lodash: 4.18.1
 
   cluster-key-slot@1.1.1: {}
 
@@ -14979,6 +15022,8 @@ snapshots:
 
   lodash.uniq@4.5.0: {}
 
+  lodash@4.18.1: {}
+
   log-symbols@4.1.0:
     dependencies:
       chalk: 4.1.2
@@ -16273,6 +16318,8 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
     optional: true
+
+  streamifier@0.1.1: {}
 
   streamsearch@1.1.0: {}
 

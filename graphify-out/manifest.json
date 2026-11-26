@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   ".vscode/launch.json": {
-    "mtime": 1795622021.814742,
-    "seen": 1795622127.5563898,
-    "ast_hash": "c98e51ff70abcfb44f706def2859b1ed",
+    "mtime": 1795663817.561224,
+    "seen": 1795663893.8557665,
+    "ast_hash": "482725d30155a418e9da67696bc33444",
     "semantic_hash": ""
   },
   "apps/authorizer/.oxlintrc.json": {
@@ -516,15 +516,15 @@
     "semantic_hash": ""
   },
   "libs/constants/src/lib/enum/tcp-request-message.enum.ts": {
-    "mtime": 1795622298.1709132,
-    "seen": 1795622316.8420808,
-    "ast_hash": "e0c23db88c440874922f396d8357d9c0",
+    "mtime": 1795625279.5749526,
+    "seen": 1795625297.0543497,
+    "ast_hash": "691229dd6b22955035f4bed614bd32fe",
     "semantic_hash": ""
   },
   "libs/constants/src/lib/enum/tcp-service.enum.ts": {
-    "mtime": 1795620010.8518023,
-    "seen": 1795620030.0632846,
-    "ast_hash": "377508dc3fbc9b6e8772196159a9f37f",
+    "mtime": 1795625226.1220572,
+    "seen": 1795625251.7864842,
+    "ast_hash": "bdffc7bbb8e97d00d35077b2d241d216",
     "semantic_hash": ""
   },
   "libs/constants/tsconfig.json": {
@@ -780,9 +780,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1795622832.6171515,
-    "seen": 1795623002.3067372,
-    "ast_hash": "3cccabd8d2f6c3dbc68263146db26487",
+    "mtime": 1795662690.4101038,
+    "seen": 1795663893.8582642,
+    "ast_hash": "3a739c553f85f79d3683c340e218733c",
     "semantic_hash": ""
   },
   "pnpm-workspace.yaml": {
@@ -1590,9 +1590,9 @@
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/invoice.module.ts": {
-    "mtime": 1795624711.3358881,
-    "seen": 1795624839.8234692,
-    "ast_hash": "acd7a5bac9aab33c293dd12fa3b54f57",
+    "mtime": 1795625344.660342,
+    "seen": 1795625361.1089892,
+    "ast_hash": "b61862534d79e815f896e5eb14a59635",
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/mappers/index.ts": {
@@ -1608,21 +1608,21 @@
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/services/invoice.service.ts": {
-    "mtime": 1795622612.4357078,
-    "seen": 1795622626.3442807,
-    "ast_hash": "862c6b3eeb3b9c092d0cbb20bba27a96",
+    "mtime": 1795663826.7087724,
+    "seen": 1795663893.8562706,
+    "ast_hash": "530b9bc714d456ba290307c5c61e6133",
     "semantic_hash": ""
   },
   "apps/invoice/src/configuration/configuration.ts": {
-    "mtime": 1795622453.636911,
-    "seen": 1795622468.736269,
-    "ast_hash": "cc6474f605f11f1edddead5f52597c48",
+    "mtime": 1795663826.7899206,
+    "seen": 1795663893.856281,
+    "ast_hash": "e7a90c4b2e2867fcf5325602ae7309fa",
     "semantic_hash": ""
   },
   "apps/invoice/src/configuration/env.config.ts": {
-    "mtime": 1795622430.5150807,
-    "seen": 1795622451.895481,
-    "ast_hash": "5459a9cce95cce55ea1864591e31ea6d",
+    "mtime": 1795625298.4763741,
+    "seen": 1795625322.5868278,
+    "ast_hash": "13786bdbbc0676ee066d34ed9c12fe4f",
     "semantic_hash": ""
   },
   "apps/invoice/src/main.ts": {
@@ -1769,10 +1769,112 @@
     "ast_hash": "bc5cf6ac564976d886d0b967d72240f0",
     "semantic_hash": ""
   },
+  "apps/media/project.json": {
+    "mtime": 1795624946.3447962,
+    "seen": 1795624967.2057955,
+    "ast_hash": "728ac490e4c0a51e10e72d708afab083",
+    "semantic_hash": ""
+  },
+  "apps/media/jest.config.cts": {
+    "mtime": 1795624972.754458,
+    "seen": 1795624995.8464181,
+    "ast_hash": "560b23ed53448744700c46386263b123",
+    "semantic_hash": ""
+  },
+  "apps/media/tsconfig.json": {
+    "mtime": 1795624998.3786483,
+    "seen": 1795625017.536116,
+    "ast_hash": "0338c11fbe27fd5e8183239cbb07bf07",
+    "semantic_hash": ""
+  },
+  "apps/media/tsconfig.app.json": {
+    "mtime": 1795625020.8930545,
+    "seen": 1795625035.2067163,
+    "ast_hash": "a08d85e0b0ca0831b7e08496e80eee92",
+    "semantic_hash": ""
+  },
+  "apps/media/tsconfig.spec.json": {
+    "mtime": 1795625037.7621548,
+    "seen": 1795625050.726503,
+    "ast_hash": "d8617150e9510f652166755525a12b55",
+    "semantic_hash": ""
+  },
+  "apps/media/src/main.ts": {
+    "mtime": 1795625053.6283648,
+    "seen": 1795625066.0542488,
+    "ast_hash": "05e5a3eb97872d439455e58abed39ce7",
+    "semantic_hash": ""
+  },
+  "apps/media/src/configuration/env.config.ts": {
+    "mtime": 1795662120.1278508,
+    "seen": 1795662131.8753726,
+    "ast_hash": "77997dcb7dc8287809dd4ab8e9ed4269",
+    "semantic_hash": ""
+  },
+  "apps/media/src/configuration/configuration.ts": {
+    "mtime": 1795662145.1399639,
+    "seen": 1795662152.6102853,
+    "ast_hash": "130e2acd0ea95a5bfbbb78b3198ddb81",
+    "semantic_hash": ""
+  },
+  "apps/media/webpack.config.js": {
+    "mtime": 1795625107.2158523,
+    "seen": 1795625121.3826635,
+    "ast_hash": "4e6cc399351abb556652c9d8c7686024",
+    "semantic_hash": ""
+  },
+  "apps/media/src/app/app.module.ts": {
+    "mtime": 1795663075.344148,
+    "seen": 1795663893.8563468,
+    "ast_hash": "4694e41c4bacc13e49dd434741e1c6be",
+    "semantic_hash": ""
+  },
+  "apps/media/src/app/modules/media/media.module.ts": {
+    "mtime": 1795662679.8015573,
+    "seen": 1795662685.535573,
+    "ast_hash": "ca3469005415e10264e067ad1ab6d038",
+    "semantic_hash": ""
+  },
+  "apps/media/src/app/modules/media/controllers/media.controller.ts": {
+    "mtime": 1795662166.731313,
+    "seen": 1795662176.1160085,
+    "ast_hash": "d4b2211ea98d61038dbffc95d681bbd2",
+    "semantic_hash": ""
+  },
+  "apps/media/src/app/modules/media/services/media.service.ts": {
+    "mtime": 1795662663.2193604,
+    "seen": 1795662668.977653,
+    "ast_hash": "124baabfa678e825be1ba25da2f0d6cd",
+    "semantic_hash": ""
+  },
+  "libs/interfaces/src/lib/tcp/media/index.ts": {
+    "mtime": 1795625200.0493288,
+    "seen": 1795625224.0403304,
+    "ast_hash": "1fcc1a281467f627fd0844a34e46b525",
+    "semantic_hash": ""
+  },
+  "libs/configuration/src/lib/cloudinary.config.ts": {
+    "mtime": 1795662094.741769,
+    "seen": 1795662108.5717306,
+    "ast_hash": "4ae4c89830dba15120344e2f794cdb28",
+    "semantic_hash": ""
+  },
+  "apps/media/src/app/modules/cloudinary/services/cloudinary.service.ts": {
+    "mtime": 1795663248.68355,
+    "seen": 1795663893.8563635,
+    "ast_hash": "b03907daea86275c81bbccaeb30da322",
+    "semantic_hash": ""
+  },
+  "apps/media/src/app/modules/cloudinary/cloudinary.module.ts": {
+    "mtime": 1795662656.9232042,
+    "seen": 1795662662.626354,
+    "ast_hash": "2b9aee44bbf155c153f864beb9557a09",
+    "semantic_hash": ""
+  },
   "pnpm-lock.yaml": {
-    "mtime": 1795624638.3863344,
-    "seen": 1795624839.8253582,
-    "ast_hash": "f7c80ba0b88274ec4b231cdcd7c866d9",
+    "mtime": 1795663820.1400628,
+    "seen": 1795663893.858616,
+    "ast_hash": "483e7b6964ffd5ffc31a5f72a8b85310",
     "semantic_hash": ""
   }
 }

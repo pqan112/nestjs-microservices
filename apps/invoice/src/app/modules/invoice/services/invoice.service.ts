@@ -3,6 +3,7 @@ import { firstValueFrom } from 'rxjs'
 import { ERROR_CODE } from '@common/constants/enum/error-code.enum'
 import { InvoiceRepo } from '../repos/invoice.repo'
 import { SendInvoiceTcpRequest, UpdateInvoiceTcpRequest } from '@common/interfaces/tcp/invoice'
+import type { UploadFileTcpRequest } from '@common/interfaces/tcp/media'
 import { TcpClient } from '@common/interfaces/tcp/common/tcp-client.interface'
 import { TCP_SERVICES } from '@common/constants/enum/tcp-service.enum'
 import { TCP_REQUEST_MESSAGE } from '@common/constants/enum/tcp-request-message.enum'
@@ -16,7 +17,8 @@ import { invoiceRequestMapping } from '../mappers'
 export class InvoiceService {
   constructor(
     private readonly invoiceRepo: InvoiceRepo,
-    @Inject(TCP_SERVICES.PDF_GENERATOR_SERVICE) private readonly pdfGeneratorClient: TcpClient
+    @Inject(TCP_SERVICES.PDF_GENERATOR_SERVICE) private readonly pdfGeneratorClient: TcpClient,
+    @Inject(TCP_SERVICES.MEDIA_SERVICE) private readonly mediaClient: TcpClient
   ) {}
 
   async create(params: CreateInvoiceRequestDto) {
@@ -46,15 +48,19 @@ export class InvoiceService {
       throw new BadRequestException(ERROR_CODE.INVOICE_CAN_NOT_BE_SENT)
     }
 
-    const pdfBase64 = await this.generateInvoicePdf(invoice, processId)
-    // TODO: upload file to cloudinary
+    const fileBase64 = await this.generateInvoicePdf(invoice, processId)
+    const fileUrl = await this.uploadFile(
+      { fileBase64, fileName: `invoice-${invoiceId}` },
+      processId
+    )
 
     await this.invoiceRepo.update(invoiceId, {
       status: INVOICE_STATUS.SENT,
       supervisorId: userId ?? undefined,
+      fileUrl,
     })
 
-    return pdfBase64
+    return fileUrl
   }
 
   private async generateInvoicePdf(invoice: Invoice, processId: string) {
@@ -63,6 +69,16 @@ export class InvoiceService {
         TCP_REQUEST_MESSAGE.PDF_GENERATOR.CREATE_INVOICE_PDF,
         { data: invoice, processId }
       )
+    )
+    return data
+  }
+
+  private async uploadFile(file: UploadFileTcpRequest, processId: string) {
+    const { data } = await firstValueFrom(
+      this.mediaClient.send<string, UploadFileTcpRequest>(TCP_REQUEST_MESSAGE.MEDIA.UPLOAD_FILE, {
+        data: file,
+        processId,
+      })
     )
     return data
   }
