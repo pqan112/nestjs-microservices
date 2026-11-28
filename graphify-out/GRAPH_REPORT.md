@@ -1,17 +1,17 @@
-# Graph Report - einvoice  (2026-11-26)
+# Graph Report - einvoice  (2026-11-28)
 
 ## Corpus Check
-- 312 files · ~42,351 words
+- 316 files · ~42,678 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: (none) 17, .proto 2, .graphify-bak 1)
 
 ## Summary
-- 2592 nodes · 3934 edges · 190 communities (139 shown, 51 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 42 edges (avg confidence: 0.85)
+- 2609 nodes · 3979 edges · 195 communities (138 shown, 57 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 43 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1705ebce`
+- Built from commit: `d66c59aa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,31 +21,31 @@
 - targets
 - serve
 - prune-lockfile
-- .create
+- bff-mobile/src/app/app.module.ts
 - compilerOptions
-- MetadataKeys
+- RoleRepo
 - Common Issues
-- invoice/src/configuration/env.config.ts
+- role.schema.ts
 - ci-poll-decide.mjs
-- product/src/app/modules/product/product.module.ts
+- ProcessId
 - Next.js
 - ref_path
 - Monitor CI Command
 - Monitor CI Command
 - targets
 - nx.json
-- user.repo.ts
+- mongo.config.ts
 - devDependencies
 - authorizer.service.ts
-- role.repo.ts
-- bff/src/configuration/env.config.ts
+- ERROR_CODE
+- invoice.service.ts
 - bff/src/app/modules/invoice/controllers/invoice.controller.ts
 - steps
 - dependencies
-- package.json
+- product/src/app/modules/product/product.module.ts
 - Nx Workspace Exploration
 - compilerOptions
-- UserGuard
+- @nestjs/common
 - prune-lockfile
 - Status Handling by Code
 - Jest
@@ -53,37 +53,37 @@
 - Examples
 - Examples
 - PERMISSION
-- TCP_SERVICES
+- bff/src/app/app.module.ts
 - compilerOptions
-- @nestjs/common
+- zod
 - Nx NestJS API Template
-- bff-mobile/tsconfig.json
+- compilerOptions
 - migrate-oxlint/SKILL.md
 - compilerOptions
 - compilerOptions
 - compilerOptions
 - compilerOptions
 - compilerOptions
-- lib/throttler.config.ts
+- product/src/app/modules/product/product.module.ts
 - compilerOptions
 - compilerOptions
 - compilerOptions
 - compilerOptions
-- CreateUserRequestDto
+- UserRepo
 - bff/src/app/app.module.ts
-- .generateInvoicePdf
-- authorizer/src/configuration/env.config.ts
-- AuthorizerController
+- package.json
+- authorizer/src/app/modules/authorizer/authorizer.module.ts
+- invoice.dto.ts
 - prune-lockfile
 - pdf-generator/tsconfig.json
 - .claude/CLAUDE.md
 - user-grpc.controller.ts
-- bff-mobile/src/app/app.module.ts
+- tsconfig.base.json
 - compilerOptions
-- compilerOptions
+- user.service.ts
 - Steps
 - invoice/tsconfig.json
-- HTTP_MESSAGE
+- ProductController
 - authorizer/tsconfig.json
 - bff/tsconfig.json
 - media/tsconfig.json
@@ -93,22 +93,22 @@
 - Refinement Principles
 - keycloak
 - pgadmin
-- invoice.service.ts
+- ProductController
 - mongodb
 - Link Workspace Packages
 - .oxlintrc.json
-- compilerOptions
-- .login
-- USER
-- ERROR_CODE
-- utils/tsconfig.json
-- pdf.service.ts
-- media/src/configuration/env.config.ts
+- AuthorizerService
 - authorizer-grpc.controller.ts
-- seed.js
-- authorizer.decorator.ts
+- USER
+- .login
+- .generateInvoicePdf
+- compilerOptions
+- media.controller.ts
+- compilerOptions
+- utils/tsconfig.json
+- ProductService
 - interfaces/project.json
-- mongo.config.ts
+- BaseEntity
 - user-access/tsconfig.json
 - Commands
 - ci-state-update.mjs
@@ -118,13 +118,13 @@
 - constants/project.json
 - filters/project.json
 - interceptors/project.json
-- bff-mobile/src/configuration/env.config.ts
+- MongoModule
 - middlewares/project.json
 - pipes/project.json
 - schemas/project.json
 - utils/project.json
 - allowBuilds
-- @nestjs/common
+- TCP_SERVICES
 - services
 - postgres
 - VITE.md
@@ -132,24 +132,24 @@
 - Vue-Specific
 - decorators/project.json
 - entities/project.json
-- PermissionGuard
+- AllExceptionFilter
 - TanStack Start (Vite-Based)
 - React-Specific
 - nx-run-tasks/SKILL.md
 - @nx/jest
 - scripts
-- invoice.service.ts
+- .create
 - React Router 7 (Vite-Based)
 - pipes
 - General Guidelines for working with Nx
-- bff-mobile/webpack.config.js
-- invoice/src/app/modules/invoice/controllers/invoice.controller.ts
-- pdf-generator/webpack.config.js
-- husky@^9.1.7
+- HTTP_MESSAGE
+- @nestjs/common
+- CreateProductTable1795442104441
+- UserGuard
 - env
 - Redundant npm Scripts After Import
 - constants
-- lint-staged@^17.6.0
+- PermissionGuard
 - GRADLE.md
 - nx-plugins/SKILL.md
 - configuration/README.md
@@ -162,7 +162,7 @@
 - schemas/README.md
 - utils/README.md
 - guards/project.json
-- AuthorizerService
+- invoice/src/configuration/env.config.ts
 - AUTHORIZER
 - PRODUCT
 - nestjs-validation.md
@@ -170,37 +170,40 @@
 - targets
 - Run Tests
 - interfaces/README.md
-- @nestjs/schematics@^12.0.10
-- tsconfig.base.json
+- authorizer.decorator.ts
+- media/src/configuration/configuration.ts
 - guards
-- invoice.repo.ts
-- @nestjs/testing@^12.2.0
+- pdf-generator/src/app/app.module.ts
 - verify-typecheck.md
-- nx@23.3.0
+- @nestjs/throttler
 - INVOICE
 - redis
 - redis-insight
+- @commitlint/config-conventional@^21.2.4
+- jest-util@~30.5.1
+- lint-staged
+- lint-staged@^17.6.0
 - @nx/eslint-plugin@23.3.0
-- @nx/web@23.3.0
-- oxlint@^1.89.0
-- @swc/helpers@~0.5.23
-- ts-node@10.9.2
 - copy-workspace-modules
-- tslib@^2.8.1
-- @types/express@^5.0.6
-- @types/streamifier@^0.1.2
-- webpack-cli@^7.2.3
-- webpack-dev-server@^6.1.0
+- @nx/js@23.3.0
+- @nx/nest@23.3.0
+- user-access/src/app/app.module.ts
+- @nx/node@23.3.0
+- @nx/workspace@23.3.0
+- prettier@~3.9.10
 - product/project.json
+- ts-jest@^29.4.15
+- tsconfig-paths@^4.2.0
+- @types/express@^5.0.6
 - prune-lockfile
 
 ## God Nodes (most connected - your core abstractions)
-1. `@nestjs/common` - 79 edges
+1. `@nestjs/common` - 81 edges
 2. `TCP_SERVICES` - 37 edges
 3. `@nestjs/microservices` - 32 edges
-4. `zod` - 29 edges
-5. `PERMISSION` - 27 edges
-6. `@nestjs/config` - 26 edges
+4. `zod` - 30 edges
+5. `@nestjs/config` - 28 edges
+6. `PERMISSION` - 27 edges
 7. `ProcessId` - 22 edges
 8. `HTTP_MESSAGE` - 21 edges
 9. `TcpSuccess()` - 21 edges
@@ -209,19 +212,19 @@
 ## Surprising Connections (you probably didn't know these)
 - `AuthorizerController` --references--> `ThrottleGroup()`  [EXTRACTED]
   apps/bff/src/app/modules/authorizer/controllers/authorizer.controller.ts → libs/configuration/src/lib/throttler.config.ts
+- `StripeService` --references--> `StripeConfig`  [EXTRACTED]
+  apps/invoice/src/app/modules/payment/services/stripe.service.ts → libs/configuration/src/lib/stripe.config.ts
 - `InvoiceController` --references--> `ThrottleGroup()`  [EXTRACTED]
   apps/bff/src/app/modules/invoice/controllers/invoice.controller.ts → libs/configuration/src/lib/throttler.config.ts
+- `ProductController` --references--> `ThrottleGroup()`  [EXTRACTED]
+  apps/bff/src/app/modules/product/controllers/product.controller.ts → libs/configuration/src/lib/throttler.config.ts
 - `UserController` --references--> `ThrottleGroup()`  [EXTRACTED]
   apps/bff/src/app/modules/user/controllers/user.controller.ts → libs/configuration/src/lib/throttler.config.ts
-- `bootstrap()` --calls--> `getTcpConfig()`  [EXTRACTED]
-  apps/authorizer/src/main.ts → libs/configuration/src/lib/tcp.config.ts
-- `bootstrap()` --calls--> `setupSwagger()`  [EXTRACTED]
-  apps/bff-mobile/src/main.ts → libs/configuration/src/lib/swagger.config.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (190 total, 51 thin omitted)
+## Communities (195 total, 57 thin omitted)
 
 ### Community 0 - "targets"
 Cohesion: 0.05
@@ -243,41 +246,41 @@ Nodes (10): development, production, buildTarget, buildTarget, configurations, c
 Cohesion: 0.05
 Nodes (38): development, production, cache, dependsOn, executor, options, outputs, buildTarget (+30 more)
 
-### Community 5 - ".create"
-Cohesion: 0.10
-Nodes (4): InvoiceController, UserController, UserData, AuthorizedMetadataDto
+### Community 5 - "bff-mobile/src/app/app.module.ts"
+Cohesion: 0.19
+Nodes (12): AppModule, ProductModule, allConfigs, createAppConfig(), createGrpcConfig(), GRPC_CONFIG, GRPC_PROTOS, GrpcProvider() (+4 more)
 
 ### Community 6 - "compilerOptions"
 Cohesion: 0.06
 Nodes (32): compilerOptions, declaration, emitDecoratorMetadata, esModuleInterop, experimentalDecorators, ignoreDeprecations, importHelpers, lib (+24 more)
 
-### Community 7 - "MetadataKeys"
-Cohesion: 0.19
-Nodes (8): MetadataKeys, PROCESS_ID, START_TIME, USER_DATA, Permissions, AuthorizeResponseWire, getAccessToken(), parseToken()
+### Community 7 - "RoleRepo"
+Cohesion: 0.17
+Nodes (6): RoleRepo, RoleService, ROLE, ACCOUNTANT, ADMINISTRATOR, Role
 
 ### Community 8 - "Common Issues"
 Cohesion: 0.07
 Nodes (29): Application vs Library Detection, Common Issues, Dependency Version Conflicts, Directory Conventions, ESLint Config Handling, ESLint Version Pinning (Critical), Explicit Executor Path Fixups, Frontend tsconfig Base Settings (Critical) (+21 more)
 
-### Community 9 - "invoice/src/configuration/env.config.ts"
-Cohesion: 0.16
-Nodes (12): configSchema, Env, getEnv, validateEnv, configSchema, Env, getEnv, validateEnv (+4 more)
+### Community 9 - "role.schema.ts"
+Cohesion: 0.25
+Nodes (4): UserTcpResponse, CreateRole, roleSchema, UpdateRole
 
 ### Community 10 - "ci-poll-decide.mjs"
 Cohesion: 0.10
 Nodes (25): args, backoff(), buildOutput(), categorizeTasks(), classify(), envRerunCount, expectedSha, formatMessage() (+17 more)
 
-### Community 11 - "product/src/app/modules/product/product.module.ts"
-Cohesion: 0.05
-Nodes (21): ProductController, ProductRepo, ProductService, configSchema, Env, getEnv, validateEnv, env (+13 more)
+### Community 11 - "ProcessId"
+Cohesion: 0.16
+Nodes (5): InvoiceController, Permissions, UserData, UpdateInvoiceRequestDto, AuthorizedMetadataDto
 
 ### Community 12 - "Next.js"
 Cohesion: 0.07
 Nodes (26): ESLint: Self-Contained `eslint-config-next`, Fix Order — Non-Nx Source (create-next-app), Fix Order — Nx Source (Subdirectory Import), Iteration Log, Mixed Next.js + Vite Coexistence, `next.config.js` Lint Warning, `next-env.d.ts`, Next.js (+18 more)
 
 ### Community 13 - "ref_path"
-Cohesion: 0.12
-Nodes (14): { join }, { NxAppWebpackPlugin }, { join }, { NxAppWebpackPlugin }, { join }, { NxAppWebpackPlugin }, { join }, { NxAppWebpackPlugin } (+6 more)
+Cohesion: 0.07
+Nodes (24): { join }, { NxAppWebpackPlugin }, { join }, { NxAppWebpackPlugin }, { join }, { NxAppWebpackPlugin }, { join }, { NxAppWebpackPlugin } (+16 more)
 
 ### Community 14 - "Monitor CI Command"
 Cohesion: 0.08
@@ -295,29 +298,29 @@ Nodes (40): development, production, cache, dependsOn, executor, options, output
 Cohesion: 0.09
 Nodes (24): analytics, cache, executor, inputs, options, namedInputs, default, production (+16 more)
 
-### Community 18 - "user.repo.ts"
-Cohesion: 0.17
-Nodes (9): UserRepo, UserTcpResponse, baseSchema, newDocument(), CreateUser, UpdateUser, User, mongodb@^7.7.0 (+1 more)
+### Community 18 - "mongo.config.ts"
+Cohesion: 0.27
+Nodes (8): logger, MONGO_CLIENT, MONGO_DB, COLLECTIONS, INVOICE, ROLE, USER, mongodb
 
 ### Community 19 - "devDependencies"
-Cohesion: 0.07
-Nodes (29): devDependencies, @commitlint/cli@^21.2.4, @commitlint/config-conventional@^21.2.4, jest-environment-node@~30.5.2, jest-util@~30.5.1, @nestjs/config@^12.0.1, @nestjs/swagger@^12.0.2, @nx/js@23.3.0 (+21 more)
+Cohesion: 0.06
+Nodes (31): devDependencies, @commitlint/cli@^21.2.4, husky@^9.1.7, jest-environment-node@~30.5.2, @nestjs/config@^12.0.1, @nestjs/swagger@^12.0.2, nx@23.3.0, @nx/oxlint@23.3.0 (+23 more)
 
 ### Community 20 - "authorizer.service.ts"
-Cohesion: 0.16
-Nodes (7): KeycloakController, KeycloakHttpService, KEYCLOAK_CONFIG, KeycloakConfig, CreateKeycloakUserRequest, ExchangeClientTokenResponse, ExchangeUserTokenResponse
+Cohesion: 0.13
+Nodes (9): KeycloakController, KeycloakHttpService, KEYCLOAK_CONFIG, KeycloakConfig, CreateKeycloakUserRequest, ExchangeClientTokenResponse, ExchangeUserTokenResponse, CreateCheckoutSessionRequest (+1 more)
 
-### Community 21 - "role.repo.ts"
-Cohesion: 0.12
-Nodes (10): RoleRepo, RoleModule, RoleService, ROLE, ACCOUNTANT, ADMINISTRATOR, toResponse(), CreateRole (+2 more)
+### Community 21 - "ERROR_CODE"
+Cohesion: 0.15
+Nodes (13): ERROR_CODE, AUTH_INVALID_CREDENTIALS, AUTH_INVALID_TOKEN, AUTH_INVALID_TOKEN_STRUCTURE, AUTH_PERMISSION_DENIED, AUTH_TOKEN_INVALID_FORMAT, AUTH_TOKEN_REQUIRED, INVOICE_CAN_NOT_BE_SENT (+5 more)
 
-### Community 22 - "bff/src/configuration/env.config.ts"
-Cohesion: 0.25
-Nodes (8): configSchema, Env, optionalPositiveInt, validateEnv, REDIS_CONFIG, RedisConfig, redisEnvSchema, RedisProvider
+### Community 22 - "invoice.service.ts"
+Cohesion: 0.07
+Nodes (22): createCheckoutSessionMapping(), invoiceRequestMapping(), InvoiceRepo, InvoiceService, PaymentModule, StripeService, INVOICE_STATUS, CREATED (+14 more)
 
 ### Community 23 - "bff/src/app/modules/invoice/controllers/invoice.controller.ts"
-Cohesion: 0.10
-Nodes (15): ProductController, ProductController, ThrottleGroup(), ProcessId, ProductResponseDto, ResponseDto, ResponseSchema, RequestSchema (+7 more)
+Cohesion: 0.13
+Nodes (27): groupOf(), reflector, ThrottleGroup(), ThrottleLimit, THROTTLER_CONFIG, ThrottlerConfig, ThrottlerProvider, THROTTLER_GROUP (+19 more)
 
 ### Community 24 - "steps"
 Cohesion: 0.10
@@ -325,11 +328,11 @@ Nodes (20): jobs, main, runs-on, steps, name, on, pull_request, push (+12 more)
 
 ### Community 25 - "dependencies"
 Cohesion: 0.05
-Nodes (38): dependencies, axios@^1.20.0, cache-manager@^7.2.9, cloudinary@^2.11.0, @grpc/grpc-js@^1.14.7, @grpc/proto-loader@^0.8.1, ioredis@^6.0.0, jsonwebtoken@^9.0.3 (+30 more)
+Nodes (41): dependencies, axios@^1.20.0, cache-manager@^7.2.9, ejs@^7.0.2, @grpc/grpc-js@^1.14.7, @grpc/proto-loader@^0.8.1, ioredis@^6.0.0, jsonwebtoken@^9.0.3 (+33 more)
 
-### Community 26 - "package.json"
-Cohesion: 0.10
-Nodes (19): ts-jest@^29.4.15, tsconfig-paths@^4.2.0, @types/jest@~30.0.0, @types/node@^26.6.5, unrun@^0.3.1, webpack@^5.112.0, license, lint-staged (+11 more)
+### Community 26 - "product/src/app/modules/product/product.module.ts"
+Cohesion: 0.23
+Nodes (5): ProductModule, getEnv, env, @nestjs/typeorm, typeorm
 
 ### Community 27 - "Nx Workspace Exploration"
 Cohesion: 0.10
@@ -339,9 +342,9 @@ Nodes (18): Affected Projects, Affected Projects, "Cannot find configuration for
 Cohesion: 0.05
 Nodes (35): compilerOptions, forceConsistentCasingInFileNames, importHelpers, module, noFallthroughCasesInSwitch, noImplicitOverride, noImplicitReturns, noPropertyAccessFromIndexSignature (+27 more)
 
-### Community 29 - "UserGuard"
-Cohesion: 0.24
-Nodes (3): UserGuard, AuthorizerService, setUserData()
+### Community 29 - "@nestjs/common"
+Cohesion: 0.15
+Nodes (12): MetadataKeys, PROCESS_ID, START_TIME, USER_DATA, AuthorizeResponseWire, LoggerMiddleware, stringifyForLog(), getAccessToken() (+4 more)
 
 ### Community 30 - "prune-lockfile"
 Cohesion: 0.05
@@ -371,25 +374,25 @@ Nodes (17): 1. Preserve Functionality, 2. Apply Project Standards, 3. Enhance Cl
 Cohesion: 0.09
 Nodes (22): PERMISSION, INVOICE_CREATE, INVOICE_DELETE, INVOICE_GET_ALL, INVOICE_GET_BY_ID, INVOICE_SEND, INVOICE_UPDATE, PRODUCT_CREATE (+14 more)
 
-### Community 37 - "TCP_SERVICES"
-Cohesion: 0.10
-Nodes (27): AppModule, AuthorizerModule, KeycloakModule, allConfigs, bootstrap(), AppModule, UserModule, allConfigs (+19 more)
+### Community 37 - "bff/src/app/app.module.ts"
+Cohesion: 0.25
+Nodes (11): TCP_CONFIG, TcpConfig, TcpProvider(), TCP_SERVICES, AUTHORIZER_SERVICE, INVOICE_SERVICE, MEDIA_SERVICE, PDF_GENERATOR_SERVICE (+3 more)
 
 ### Community 38 - "compilerOptions"
 Cohesion: 0.05
 Nodes (35): compilerOptions, forceConsistentCasingInFileNames, importHelpers, module, noFallthroughCasesInSwitch, noImplicitOverride, noImplicitReturns, noPropertyAccessFromIndexSignature (+27 more)
 
-### Community 39 - "@nestjs/common"
-Cohesion: 0.19
-Nodes (4): InvoicePdfController, InvoiceModule, InvoicePdfService, PdfModule
+### Community 39 - "zod"
+Cohesion: 0.09
+Nodes (27): configSchema, Env, getEnv, validateEnv, configSchema, Env, getEnv, validateEnv (+19 more)
 
 ### Community 40 - "Nx NestJS API Template"
 Cohesion: 0.12
 Nodes (16): Affected Commands, Build for production, Code Generation, 💬 Community, Dev server (hot reload), Install Nx Console, 🔗 Learn More, Lint (+8 more)
 
-### Community 41 - "bff-mobile/tsconfig.json"
-Cohesion: 0.07
-Nodes (24): compilerOptions, emitDecoratorMetadata, experimentalDecorators, module, moduleResolution, outDir, target, types (+16 more)
+### Community 41 - "compilerOptions"
+Cohesion: 0.17
+Nodes (11): compilerOptions, emitDecoratorMetadata, experimentalDecorators, module, moduleResolution, outDir, target, types (+3 more)
 
 ### Community 42 - "migrate-oxlint/SKILL.md"
 Cohesion: 0.12
@@ -415,17 +418,13 @@ Nodes (27): compilerOptions, forceConsistentCasingInFileNames, importHelpers, mo
 Cohesion: 0.07
 Nodes (27): compilerOptions, forceConsistentCasingInFileNames, importHelpers, module, noFallthroughCasesInSwitch, noImplicitOverride, noImplicitReturns, noPropertyAccessFromIndexSignature (+19 more)
 
-### Community 48 - "lib/throttler.config.ts"
-Cohesion: 0.19
-Nodes (13): getEnv, groupOf(), reflector, ThrottleLimit, THROTTLER_CONFIG, ThrottlerConfig, throttlerEnvSchema, ThrottlerProvider (+5 more)
-
 ### Community 49 - "compilerOptions"
 Cohesion: 0.07
 Nodes (27): compilerOptions, forceConsistentCasingInFileNames, importHelpers, module, noFallthroughCasesInSwitch, noImplicitOverride, noImplicitReturns, noPropertyAccessFromIndexSignature (+19 more)
 
 ### Community 50 - "compilerOptions"
-Cohesion: 0.17
-Nodes (12): compilerOptions, declaration, emitDecoratorMetadata, experimentalDecorators, forceConsistentCasingInFileNames, noFallthroughCasesInSwitch, noImplicitAny, outDir (+4 more)
+Cohesion: 0.07
+Nodes (27): compilerOptions, forceConsistentCasingInFileNames, importHelpers, module, noFallthroughCasesInSwitch, noImplicitOverride, noImplicitReturns, noPropertyAccessFromIndexSignature (+19 more)
 
 ### Community 51 - "compilerOptions"
 Cohesion: 0.07
@@ -435,21 +434,25 @@ Nodes (27): compilerOptions, forceConsistentCasingInFileNames, importHelpers, mo
 Cohesion: 0.17
 Nodes (12): compilerOptions, declaration, emitDecoratorMetadata, experimentalDecorators, forceConsistentCasingInFileNames, noFallthroughCasesInSwitch, noImplicitAny, outDir (+4 more)
 
-### Community 53 - "CreateUserRequestDto"
-Cohesion: 0.18
-Nodes (3): UserController, createUserRequestMapping(), CreateUserRequestDto
+### Community 53 - "UserRepo"
+Cohesion: 0.20
+Nodes (5): UserRepo, CreateUser, UpdateUser, User, userSchema
 
 ### Community 54 - "bff/src/app/app.module.ts"
-Cohesion: 0.09
-Nodes (17): AppModule, AuthorizerModule, InvoiceModule, ProductModule, UserModule, allConfigs, bootstrap(), bootstrap() (+9 more)
+Cohesion: 0.07
+Nodes (22): AppModule, AuthorizerModule, InvoiceModule, ProductModule, UserModule, allConfigs, configSchema, Env (+14 more)
 
-### Community 56 - "authorizer/src/configuration/env.config.ts"
-Cohesion: 0.18
-Nodes (9): configSchema, Env, getEnv, validateEnv, configSchema, Env, getEnv, validateEnv (+1 more)
+### Community 55 - "package.json"
+Cohesion: 0.10
+Nodes (20): @nestjs/schematics@^12.0.10, @nestjs/testing@^12.2.0, @swc/helpers@~0.5.23, @types/ejs@^3.1.5, @types/jest@~30.0.0, @types/jsonwebtoken@^9.0.10, @types/node@^26.6.5, webpack-cli@^7.2.3 (+12 more)
 
-### Community 57 - "AuthorizerController"
-Cohesion: 0.28
-Nodes (4): LoginRequestDto, loginRequestSchema, LoginResponseDto, loginResponseSchema
+### Community 56 - "authorizer/src/app/modules/authorizer/authorizer.module.ts"
+Cohesion: 0.29
+Nodes (4): AppModule, AuthorizerModule, KeycloakModule, allConfigs
+
+### Community 57 - "invoice.dto.ts"
+Cohesion: 0.13
+Nodes (14): baseEntityResponseSchema, ClientRequestDto, clientRequestSchema, clientResponseSchema, CreateInvoiceRequestDto, createInvoiceRequestSchema, invoiceResponseSchema, ItemRequestDto (+6 more)
 
 ### Community 58 - "prune-lockfile"
 Cohesion: 0.05
@@ -460,20 +463,20 @@ Cohesion: 0.07
 Nodes (24): compilerOptions, emitDecoratorMetadata, experimentalDecorators, module, moduleResolution, outDir, target, types (+16 more)
 
 ### Community 61 - "user-grpc.controller.ts"
-Cohesion: 0.18
-Nodes (10): Serialized, GrpcResponse, GrpcUserResponse, UserById, authorizedMetadataSchema, AuthorizeResponseDto, authorizeResponseSchema, LoginTcpResponse (+2 more)
+Cohesion: 0.19
+Nodes (10): UserGrpcController, Serialized, GrpcResponse, GrpcSuccess(), GrpcUserResponse, UserById, authorizedMetadataSchema, AuthorizeResponseDto (+2 more)
 
-### Community 62 - "bff-mobile/src/app/app.module.ts"
-Cohesion: 0.11
-Nodes (10): AppModule, ProductModule, allConfigs, AllExceptionFilter, ExceptionInterceptor, LoggerMiddleware, CustomZodValidationPipe, stringifyForLog() (+2 more)
+### Community 62 - "tsconfig.base.json"
+Cohesion: 0.20
+Nodes (8): compilerOptions, esModuleInterop, extends, files, include, references, compileOnSave, exclude
 
 ### Community 63 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, emitDecoratorMetadata, experimentalDecorators, module, moduleResolution, outDir, target, types (+11 more)
 
-### Community 64 - "compilerOptions"
-Cohesion: 0.22
-Nodes (9): compilerOptions, forceConsistentCasingInFileNames, importHelpers, module, noFallthroughCasesInSwitch, noImplicitOverride, noImplicitReturns, noPropertyAccessFromIndexSignature (+1 more)
+### Community 64 - "user.service.ts"
+Cohesion: 0.14
+Nodes (5): UserController, createUserRequestMapping(), UserService, CreateUserRequestDto, CreateKeycloakUserTcpReq
 
 ### Community 65 - "Steps"
 Cohesion: 0.14
@@ -482,10 +485,6 @@ Nodes (13): 1. Discover Available Generators, 2. Match Generator to User Request
 ### Community 66 - "invoice/tsconfig.json"
 Cohesion: 0.07
 Nodes (24): compilerOptions, emitDecoratorMetadata, experimentalDecorators, module, moduleResolution, outDir, target, types (+16 more)
-
-### Community 67 - "HTTP_MESSAGE"
-Cohesion: 0.14
-Nodes (14): HTTP_MESSAGE, BAD_REQUEST, CREATED, DELETED, FAILED, FORBIDDEN, INTERNAL_SERVER_ERROR, NOT_FOUND (+6 more)
 
 ### Community 68 - "authorizer/tsconfig.json"
 Cohesion: 0.07
@@ -535,49 +534,41 @@ Nodes (9): bun, Detect Package Manager, Examples, Link Workspace Packages, Notes
 Cohesion: 0.07
 Nodes (21): extends, plugins, extends, plugins, extends, plugins, extends, plugins (+13 more)
 
-### Community 81 - "compilerOptions"
-Cohesion: 0.22
-Nodes (9): compilerOptions, forceConsistentCasingInFileNames, importHelpers, module, noFallthroughCasesInSwitch, noImplicitOverride, noImplicitReturns, noPropertyAccessFromIndexSignature (+1 more)
+### Community 82 - "authorizer-grpc.controller.ts"
+Cohesion: 0.33
+Nodes (3): AuthorizerGrpcController, VerifyUserTokenRequest, VerifyUserTokenResponse
 
 ### Community 83 - "USER"
 Cohesion: 0.50
 Nodes (4): USER, CREATE, GET_ALL, GET_BY_USER_ID
 
-### Community 84 - "ERROR_CODE"
-Cohesion: 0.15
-Nodes (13): ERROR_CODE, AUTH_INVALID_CREDENTIALS, AUTH_INVALID_TOKEN, AUTH_INVALID_TOKEN_STRUCTURE, AUTH_PERMISSION_DENIED, AUTH_TOKEN_INVALID_FORMAT, AUTH_TOKEN_REQUIRED, INVOICE_CAN_NOT_BE_SENT (+5 more)
+### Community 84 - ".login"
+Cohesion: 0.10
+Nodes (5): AuthorizerController, AuthorizerController, LoginRequestDto, loginRequestSchema, loginResponseSchema
 
-### Community 85 - "utils/tsconfig.json"
+### Community 85 - ".generateInvoicePdf"
+Cohesion: 0.15
+Nodes (4): InvoicePdfController, InvoicePdfService, PdfModule, PdfService
+
+### Community 86 - "compilerOptions"
+Cohesion: 0.22
+Nodes (9): compilerOptions, forceConsistentCasingInFileNames, importHelpers, module, noFallthroughCasesInSwitch, noImplicitOverride, noImplicitReturns, noPropertyAccessFromIndexSignature (+1 more)
+
+### Community 87 - "media.controller.ts"
+Cohesion: 0.13
+Nodes (8): InvoiceModule, AppModule, CloudinaryModule, CloudinaryService, MediaController, MediaModule, MediaService, UploadFileTcpRequest
+
+### Community 88 - "compilerOptions"
+Cohesion: 0.25
+Nodes (7): compilerOptions, module, moduleResolution, outDir, types, extends, include
+
+### Community 89 - "utils/tsconfig.json"
 Cohesion: 0.25
 Nodes (6): extends, files, include, extends, include, references
-
-### Community 86 - "pdf.service.ts"
-Cohesion: 0.33
-Nodes (4): ejs@^7.0.2, puppeteer@^25.18.1, ejs, puppeteer
-
-### Community 87 - "media/src/configuration/env.config.ts"
-Cohesion: 0.08
-Nodes (18): AppModule, CloudinaryModule, CloudinaryService, MediaController, MediaModule, MediaService, allConfigs, configSchema (+10 more)
-
-### Community 88 - "authorizer-grpc.controller.ts"
-Cohesion: 0.31
-Nodes (4): AuthorizerGrpcController, VerifyUserTokenRequest, VerifyUserTokenResponse, GrpcSuccess()
-
-### Community 89 - "seed.js"
-Cohesion: 0.38
-Nodes (6): bootstrap(), fs, mapData(), { MongoClient, ObjectId }, path, processFile()
-
-### Community 90 - "authorizer.decorator.ts"
-Cohesion: 0.39
-Nodes (5): AUTH_TYPE_KEY, AuthType, AuthTypeType, Auth(), Public()
 
 ### Community 91 - "interfaces/project.json"
 Cohesion: 0.25
 Nodes (7): name, projectType, $schema, sourceRoot, tags, targets, lint
-
-### Community 92 - "mongo.config.ts"
-Cohesion: 0.22
-Nodes (4): logger, MONGO_CLIENT, MONGO_DB, MongoModule
 
 ### Community 93 - "user-access/tsconfig.json"
 Cohesion: 0.20
@@ -615,10 +606,6 @@ Nodes (7): name, projectType, $schema, sourceRoot, tags, targets, lint
 Cohesion: 0.25
 Nodes (7): name, projectType, $schema, sourceRoot, tags, targets, lint
 
-### Community 102 - "bff-mobile/src/configuration/env.config.ts"
-Cohesion: 0.40
-Nodes (4): configSchema, Env, getEnv, validateEnv
-
 ### Community 103 - "middlewares/project.json"
 Cohesion: 0.25
 Nodes (7): name, projectType, $schema, sourceRoot, tags, targets, lint
@@ -639,9 +626,9 @@ Nodes (7): name, projectType, $schema, sourceRoot, tags, targets, lint
 Cohesion: 0.20
 Nodes (9): allowBuilds, @nestjs/core, nx, @parcel/watcher, protobufjs, puppeteer, @scarf/scarf, unrs-resolver (+1 more)
 
-### Community 108 - "@nestjs/common"
-Cohesion: 0.13
-Nodes (20): bootstrap(), bootstrap(), AppModule, InvoiceModule, allConfigs, AppModule, allConfigs, AppModule (+12 more)
+### Community 108 - "TCP_SERVICES"
+Cohesion: 0.23
+Nodes (17): bootstrap(), bootstrap(), bootstrap(), bootstrap(), bootstrap(), bootstrap(), bootstrap(), bootstrap() (+9 more)
 
 ### Community 109 - "services"
 Cohesion: 0.29
@@ -691,10 +678,6 @@ Nodes (4): jest@~30.5.2, @nx/jest@23.3.0, jest, @nx/jest
 Cohesion: 0.29
 Nodes (7): scripts, dev, dev-lite, lint, nx:reset, nx:run-many, prepare
 
-### Community 122 - "invoice.service.ts"
-Cohesion: 0.12
-Nodes (18): baseEntityResponseSchema, ClientRequestDto, clientRequestSchema, clientResponseSchema, createInvoiceRequestSchema, invoiceResponseSchema, ItemRequestDto, itemRequestSchema (+10 more)
-
 ### Community 123 - "React Router 7 (Vite-Based)"
 Cohesion: 0.40
 Nodes (5): Build Output, Generated Types Directory, React Router 7 (Vite-Based), Targets, tsconfig Notes
@@ -707,9 +690,13 @@ Nodes (4): 5. Integrations & Business Rules, 6. Security, 7. Before Completing T
 Cohesion: 0.50
 Nodes (3): General Guidelines for working with Nx, Scaffolding & Generators, When to use nx_docs
 
-### Community 127 - "invoice/src/app/modules/invoice/controllers/invoice.controller.ts"
-Cohesion: 0.12
-Nodes (19): InvoiceController, KEYCLOAK, CREATE_USER, MEDIA, UPLOAD_FILE, PDF_GENERATOR, CREATE_INVOICE_PDF, TCP_REQUEST_MESSAGE (+11 more)
+### Community 126 - "HTTP_MESSAGE"
+Cohesion: 0.14
+Nodes (14): HTTP_MESSAGE, BAD_REQUEST, CREATED, DELETED, FAILED, FORBIDDEN, INTERNAL_SERVER_ERROR, NOT_FOUND (+6 more)
+
+### Community 127 - "@nestjs/common"
+Cohesion: 0.14
+Nodes (18): InvoiceController, KEYCLOAK, CREATE_USER, MEDIA, UPLOAD_FILE, PDF_GENERATOR, CREATE_INVOICE_PDF, TCP_REQUEST_MESSAGE (+10 more)
 
 ### Community 130 - "env"
 Cohesion: 0.22
@@ -727,9 +714,9 @@ Nodes (27): compilerOptions, forceConsistentCasingInFileNames, importHelpers, mo
 Cohesion: 0.29
 Nodes (6): name, projectType, $schema, sourceRoot, tags, // targets
 
-### Community 146 - "AuthorizerService"
+### Community 146 - "invoice/src/configuration/env.config.ts"
 Cohesion: 0.18
-Nodes (3): AuthorizerController, AuthorizerService, UserAccessService
+Nodes (10): AppModule, allConfigs, configSchema, Env, getEnv, validateEnv, createStripeConfig(), STRIPE_CONFIG (+2 more)
 
 ### Community 147 - "AUTHORIZER"
 Cohesion: 0.67
@@ -747,13 +734,17 @@ Nodes (11): executor, passWithNoTests, dependsOn, executor, targets, lint, migra
 Cohesion: 0.50
 Nodes (3): Rules, Run Tests, Workflow
 
-### Community 155 - "tsconfig.base.json"
-Cohesion: 0.18
-Nodes (8): extends, files, include, extends, include, references, compileOnSave, exclude
+### Community 154 - "authorizer.decorator.ts"
+Cohesion: 0.48
+Nodes (5): AUTH_TYPE_KEY, AuthType, AuthTypeType, Auth(), Public()
 
-### Community 158 - "invoice.repo.ts"
-Cohesion: 0.08
-Nodes (19): InvoiceRepo, InvoiceService, INVOICE_STATUS, CREATED, PAID, SENT, COLLECTIONS, INVOICE (+11 more)
+### Community 155 - "media/src/configuration/configuration.ts"
+Cohesion: 0.16
+Nodes (13): allConfigs, configSchema, Env, getEnv, validateEnv, CLOUDINARY_CONFIG, CloudinaryConfig, cloudinaryEnvSchema (+5 more)
+
+### Community 158 - "pdf-generator/src/app/app.module.ts"
+Cohesion: 0.21
+Nodes (8): AppModule, InvoiceModule, allConfigs, configSchema, Env, getEnv, validateEnv, createConfigModule()
 
 ### Community 167 - "INVOICE"
 Cohesion: 0.40
@@ -767,9 +758,17 @@ Nodes (7): container_name, image, networks, ports, restart, volumes, redis
 Cohesion: 0.29
 Nodes (7): container_name, depends_on, image, networks, ports, volumes, redis-insight
 
+### Community 172 - "lint-staged"
+Cohesion: 0.67
+Nodes (3): lint-staged, *.{js,jsx,ts,tsx}, *.{md,json,yml,yaml,html}
+
 ### Community 175 - "copy-workspace-modules"
 Cohesion: 0.20
 Nodes (10): cache, dependsOn, executor, options, outputs, buildTarget, runBuildTargetDependencies, options (+2 more)
+
+### Community 180 - "user-access/src/app/app.module.ts"
+Cohesion: 0.22
+Nodes (5): AppModule, RoleModule, UserModule, allConfigs, validateEnv
 
 ### Community 185 - "product/project.json"
 Cohesion: 0.33
@@ -780,24 +779,24 @@ Cohesion: 0.33
 Nodes (6): cache, dependsOn, executor, inputs, outputs, prune-lockfile
 
 ## Knowledge Gaps
-- **84 isolated node(s):** `CREATE_USER`, `UPLOAD_FILE`, `CREATE_INVOICE_PDF`, `LOGIN`, `VERIFY_USER_TOKEN` (+79 more)
+- **84 isolated node(s):** `BAD_REQUEST`, `CREATED`, `DELETED`, `FAILED`, `FORBIDDEN` (+79 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1550 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **57 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `@nestjs/common` connect `@nestjs/common` to `MetadataKeys`, `product/src/app/modules/product/product.module.ts`, `user.repo.ts`, `authorizer.service.ts`, `role.repo.ts`, `bff/src/app/modules/invoice/controllers/invoice.controller.ts`, `dependencies`, `package.json`, `invoice.repo.ts`, `TCP_SERVICES`, `@nestjs/common`, `lib/throttler.config.ts`, `bff/src/app/app.module.ts`, `bff-mobile/src/app/app.module.ts`, `invoice.service.ts`, `pdf.service.ts`, `media/src/configuration/env.config.ts`, `authorizer-grpc.controller.ts`, `authorizer.decorator.ts`, `mongo.config.ts`, `invoice/src/app/modules/invoice/controllers/invoice.controller.ts`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **What connects `CREATE_USER`, `UPLOAD_FILE`, `CREATE_INVOICE_PDF` to the rest of the system?**
+- **Why does `@nestjs/common` connect `@nestjs/common` to `bff-mobile/src/app/app.module.ts`, `mongo.config.ts`, `invoice/src/configuration/env.config.ts`, `authorizer.service.ts`, `invoice.service.ts`, `bff/src/app/modules/invoice/controllers/invoice.controller.ts`, `dependencies`, `product/src/app/modules/product/product.module.ts`, `media/src/configuration/configuration.ts`, `authorizer.decorator.ts`, `@nestjs/common`, `pdf-generator/src/app/app.module.ts`, `bff/src/app/app.module.ts`, `zod`, `user-access/src/app/app.module.ts`, `bff/src/app/app.module.ts`, `package.json`, `authorizer/src/app/modules/authorizer/authorizer.module.ts`, `user-grpc.controller.ts`, `user.service.ts`, `authorizer-grpc.controller.ts`, `.generateInvoicePdf`, `media.controller.ts`, `TCP_SERVICES`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **What connects `BAD_REQUEST`, `CREATED`, `DELETED` to the rest of the system?**
   _84 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `targets` be split into smaller, more focused modules?**
   _Cohesion score 0.04994192799070848 - nodes in this community are weakly interconnected._
-- **Why does `devDependencies` connect `devDependencies` to `husky@^9.1.7`, `nx@23.3.0`, `lint-staged@^17.6.0`, `@nestjs/schematics@^12.0.10`, `@nx/eslint-plugin@23.3.0`, `@nx/web@23.3.0`, `oxlint@^1.89.0`, `ref_path`, `@swc/helpers@~0.5.23`, `ts-node@10.9.2`, `tslib@^2.8.1`, `@types/express@^5.0.6`, `@types/streamifier@^0.1.2`, `webpack-cli@^7.2.3`, `webpack-dev-server@^6.1.0`, `@nx/jest`, `package.json`, `@nestjs/testing@^12.2.0`?**
-  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+- **Why does `zod` connect `zod` to `role.schema.ts`, `mongo.config.ts`, `invoice/src/configuration/env.config.ts`, `.login`, `UserRepo`, `bff/src/app/app.module.ts`, `bff/src/app/modules/invoice/controllers/invoice.controller.ts`, `invoice.service.ts`, `invoice.dto.ts`, `package.json`, `media/src/configuration/configuration.ts`, `dependencies`, `user-grpc.controller.ts`, `pdf-generator/src/app/app.module.ts`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Should `targets` be split into smaller, more focused modules?**
   _Cohesion score 0.05121951219512195 - nodes in this community are weakly interconnected._
-- **Why does `PERMISSION` connect `PERMISSION` to `user-grpc.controller.ts`, `MetadataKeys`, `role.repo.ts`, `bff/src/app/modules/invoice/controllers/invoice.controller.ts`?**
-  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **Why does `devDependencies` connect `devDependencies` to `@commitlint/config-conventional@^21.2.4`, `jest-util@~30.5.1`, `lint-staged@^17.6.0`, `@nx/eslint-plugin@23.3.0`, `ref_path`, `@nx/js@23.3.0`, `@nx/nest@23.3.0`, `@nx/node@23.3.0`, `package.json`, `@nx/jest`, `@nx/workspace@23.3.0`, `ts-jest@^29.4.15`, `tsconfig-paths@^4.2.0`, `@types/express@^5.0.6`, `prettier@~3.9.10`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Should `targets` be split into smaller, more focused modules?**
   _Cohesion score 0.05121951219512195 - nodes in this community are weakly interconnected._

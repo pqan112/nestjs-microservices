@@ -11,14 +11,16 @@ import { INVOICE_STATUS } from '@common/constants/enum/invoice.enum'
 import { Invoice } from '@common/schemas/invoice.schema'
 import { CreateInvoiceRequestDto } from '@common/interfaces/gateway/invoice'
 import { toResponse } from '@common/schemas/mongo.mapper'
-import { invoiceRequestMapping } from '../mappers'
+import { createCheckoutSessionMapping, invoiceRequestMapping } from '../mappers'
+import { StripeService } from '../../payment/services/stripe.service'
 
 @Injectable()
 export class InvoiceService {
   constructor(
     private readonly invoiceRepo: InvoiceRepo,
     @Inject(TCP_SERVICES.PDF_GENERATOR_SERVICE) private readonly pdfGeneratorClient: TcpClient,
-    @Inject(TCP_SERVICES.MEDIA_SERVICE) private readonly mediaClient: TcpClient
+    @Inject(TCP_SERVICES.MEDIA_SERVICE) private readonly mediaClient: TcpClient,
+    private readonly stripeService: StripeService
   ) {}
 
   async create(params: CreateInvoiceRequestDto) {
@@ -54,13 +56,17 @@ export class InvoiceService {
       processId
     )
 
+    const checkout = await this.stripeService.createCheckoutSession(
+      createCheckoutSessionMapping(invoiceId, invoice)
+    )
+
     await this.invoiceRepo.update(invoiceId, {
       status: INVOICE_STATUS.SENT,
       supervisorId: userId ?? undefined,
       fileUrl,
     })
 
-    return fileUrl
+    return checkout.url
   }
 
   private async generateInvoicePdf(invoice: Invoice, processId: string) {

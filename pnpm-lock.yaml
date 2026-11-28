@@ -85,6 +85,9 @@ importers:
       streamifier:
         specifier: ^0.1.1
         version: 0.1.1
+      stripe:
+        specifier: ^23.2.0
+        version: 23.2.0(@types/node@26.6.5)
       typeorm:
         specifier: ^1.1.2
         version: 1.1.2(babel-plugin-macros@3.1.0)(ioredis@6.0.0(supports-color@8.1.1))(mongodb@7.7.0)(pg@8.23.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.5)(typescript@6.0.3))
@@ -9273,6 +9276,18 @@ packages:
       }
     engines: { node: '>=8' }
 
+  stripe@23.2.0:
+    resolution:
+      {
+        integrity: sha512-0W0J4yA9qFO2rnF61v8Y62OiO2SmAR+Cv04VJaFUMpCxiq8lG5bxEYbeSMSpMDR9ofFZGd+Z/iUIgSFbOolmUw==,
+      }
+    engines: { node: '>=20' }
+    peerDependencies:
+      '@types/node': '>=20'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
   strtok3@10.6.2:
     resolution:
       {
@@ -16372,6 +16387,10 @@ snapshots:
   strip-final-newline@2.0.0: {}
 
   strip-json-comments@3.1.1: {}
+
+  stripe@23.2.0(@types/node@26.6.5):
+    optionalDependencies:
+      '@types/node': 26.6.5
 
   strtok3@10.6.2:
     dependencies:

@@ -780,9 +780,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1795662690.4101038,
-    "seen": 1795663893.8582642,
-    "ast_hash": "3a739c553f85f79d3683c340e218733c",
+    "mtime": 1795710773.3632138,
+    "seen": 1795710878.3498518,
+    "ast_hash": "d7cb74d651a4ad48fe131e798d861086",
     "semantic_hash": ""
   },
   "pnpm-workspace.yaml": {
@@ -1248,9 +1248,9 @@
     "semantic_hash": ""
   },
   "libs/interfaces/src/lib/common/index.ts": {
-    "mtime": 1794934177.0682182,
-    "seen": 1795196227.9757135,
-    "ast_hash": "ead58254ec209322c9eea020181ad62f",
+    "mtime": 1795710582.3713372,
+    "seen": 1795710597.9463308,
+    "ast_hash": "a24430a567d8abe25998502a989d2f9d",
     "semantic_hash": ""
   },
   "libs/interfaces/src/lib/common/keycloak.interface.ts": {
@@ -1590,15 +1590,15 @@
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/invoice.module.ts": {
-    "mtime": 1795625344.660342,
-    "seen": 1795625361.1089892,
-    "ast_hash": "b61862534d79e815f896e5eb14a59635",
+    "mtime": 1795710649.0356517,
+    "seen": 1795710665.3925977,
+    "ast_hash": "906ebf77382fefccc81271ca033bc6c3",
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/mappers/index.ts": {
-    "mtime": 1795167469.395474,
-    "seen": 1795612681.882984,
-    "ast_hash": "0f5c454856ccb3b1877f48ef72058abe",
+    "mtime": 1795710931.4961357,
+    "seen": 1795710937.6859152,
+    "ast_hash": "a38e0740deb2a25c3db60f1d708e58a7",
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/repos/invoice.repo.ts": {
@@ -1608,21 +1608,21 @@
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/services/invoice.service.ts": {
-    "mtime": 1795663826.7087724,
-    "seen": 1795663893.8562706,
-    "ast_hash": "530b9bc714d456ba290307c5c61e6133",
+    "mtime": 1795710964.1495452,
+    "seen": 1795710970.4128726,
+    "ast_hash": "b93ee3dab09466bbe9a39926bc2f3faa",
     "semantic_hash": ""
   },
   "apps/invoice/src/configuration/configuration.ts": {
-    "mtime": 1795663826.7899206,
-    "seen": 1795663893.856281,
-    "ast_hash": "e7a90c4b2e2867fcf5325602ae7309fa",
+    "mtime": 1795710720.1706364,
+    "seen": 1795710731.4900658,
+    "ast_hash": "30be4b357b5d39887236ebef272fec07",
     "semantic_hash": ""
   },
   "apps/invoice/src/configuration/env.config.ts": {
-    "mtime": 1795625298.4763741,
-    "seen": 1795625322.5868278,
-    "ast_hash": "13786bdbbc0676ee066d34ed9c12fe4f",
+    "mtime": 1795882193.9491534,
+    "seen": 1795882257.356709,
+    "ast_hash": "7e9da3df977dc9da24edde0e0e4a8800",
     "semantic_hash": ""
   },
   "apps/invoice/src/main.ts": {
@@ -1871,10 +1871,34 @@
     "ast_hash": "2b9aee44bbf155c153f864beb9557a09",
     "semantic_hash": ""
   },
+  "libs/configuration/src/lib/stripe.config.ts": {
+    "mtime": 1795710534.5183206,
+    "seen": 1795710560.551471,
+    "ast_hash": "fde6bf3f81efd4dc1312737fc34aa0b4",
+    "semantic_hash": ""
+  },
+  "libs/interfaces/src/lib/common/stripe.interface.ts": {
+    "mtime": 1795710561.4417307,
+    "seen": 1795710580.5010664,
+    "ast_hash": "91451c13132a235762209d29df7adf54",
+    "semantic_hash": ""
+  },
+  "apps/invoice/src/app/modules/payment/services/stripe.service.ts": {
+    "mtime": 1795711757.480578,
+    "seen": 1795711768.5515223,
+    "ast_hash": "3e67696ea8dcc30d4f96e540b0c91d9d",
+    "semantic_hash": ""
+  },
+  "apps/invoice/src/app/modules/payment/payment.module.ts": {
+    "mtime": 1795710616.3311837,
+    "seen": 1795710632.4809477,
+    "ast_hash": "06e6b7e66cb2819ee21c23121b37e41c",
+    "semantic_hash": ""
+  },
   "pnpm-lock.yaml": {
-    "mtime": 1795663820.1400628,
-    "seen": 1795663893.858616,
-    "ast_hash": "483e7b6964ffd5ffc31a5f72a8b85310",
+    "mtime": 1795882192.774963,
+    "seen": 1795882257.3581097,
+    "ast_hash": "043105b11701dac18e4c3d8585ffead2",
     "semantic_hash": ""
   }
 }
