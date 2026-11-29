@@ -41,6 +41,13 @@ export class InvoiceController {
   }
 
   @UseInterceptors(TcpLoggingInterceptor)
+  @MessagePattern(TCP_REQUEST_MESSAGE.INVOICE.MARK_PAID)
+  async markPaid(@RequestParams() invoiceId: string): Promise<TcpResponse<InvoiceResponseDto>> {
+    const result = await this.invoiceService.markPaid(invoiceId)
+    return TcpSuccess(result)
+  }
+
+  @UseInterceptors(TcpLoggingInterceptor)
   @MessagePattern(TCP_REQUEST_MESSAGE.INVOICE.SEND)
   async send(
     @RequestParams() params: SendInvoiceTcpRequest,

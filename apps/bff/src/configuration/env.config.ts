@@ -2,6 +2,7 @@ import z from 'zod'
 import { baseEnvSchema, defineEnv } from '@common/configuration/base.config'
 import { redisEnvSchema } from '@common/configuration/redis.config'
 import { throttlerEnvSchema } from '@common/configuration/throttler.config'
+import { stripeEnvSchema } from '@common/configuration/stripe.config'
 
 // Giới hạn riêng của từng module; bỏ trống thì dùng THROTTLER_TTL_MS / THROTTLER_LIMIT.
 const optionalPositiveInt = z.coerce.number().int().positive().optional()
@@ -9,6 +10,7 @@ const optionalPositiveInt = z.coerce.number().int().positive().optional()
 const configSchema = baseEnvSchema
   .extend(redisEnvSchema.shape)
   .extend(throttlerEnvSchema.shape)
+  .extend(stripeEnvSchema.shape)
   .extend({
     AUTHORIZER_THROTTLER_TTL_MS: optionalPositiveInt,
     AUTHORIZER_THROTTLER_LIMIT: optionalPositiveInt,

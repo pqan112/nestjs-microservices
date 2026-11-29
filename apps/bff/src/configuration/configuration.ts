@@ -1,4 +1,5 @@
 import { createAppConfig } from '@common/configuration/app.config'
+import { createStripeConfig } from '@common/configuration/stripe.config'
 import { createTcpConfig } from '@common/configuration/tcp.config'
 import { TCP_SERVICES } from '@common/constants/enum/tcp-service.enum'
 import { createGrpcConfig } from '@common/configuration/grpc.config'
@@ -18,4 +19,5 @@ export const allConfigs = [
   createGrpcConfig(getEnv, [GRPC_SERVICES.AUTHORIZER_SERVICE]),
   redisConfig,
   throttlerConfig,
+  createStripeConfig(getEnv),
 ]

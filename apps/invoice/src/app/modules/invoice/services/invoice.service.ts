@@ -41,6 +41,14 @@ export class InvoiceService {
     return toResponse(invoice)
   }
 
+  async markPaid(invoiceId: string) {
+    const invoice = await this.invoiceRepo.update(invoiceId, { status: INVOICE_STATUS.PAID })
+    if (!invoice) {
+      throw new NotFoundException(ERROR_CODE.INVOICE_NOT_FOUND)
+    }
+    return toResponse(invoice)
+  }
+
   async send({ invoiceId, userId }: SendInvoiceTcpRequest, processId: string) {
     const invoice = await this.invoiceRepo.findById(invoiceId)
     if (!invoice) {

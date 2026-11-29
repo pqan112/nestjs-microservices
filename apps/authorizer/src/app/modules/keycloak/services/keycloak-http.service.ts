@@ -1,4 +1,5 @@
 import {
+  HttpStatus,
   Injectable,
   InternalServerErrorException,
   Logger,
@@ -115,7 +116,10 @@ export class KeycloakHttpService {
     } catch (error) {
       // Keycloak answers 401 (or 400 invalid_grant for a disabled account) when the user
       // credentials are rejected. Anything else is an infrastructure error: let it bubble up.
-      if (isAxiosError(error) && [400, 401].includes(error.response?.status ?? 0)) {
+      if (
+        isAxiosError(error) &&
+        [HttpStatus.BAD_REQUEST, HttpStatus.UNAUTHORIZED].includes(error.response?.status ?? 0)
+      ) {
         throw new UnauthorizedException(ERROR_CODE.AUTH_INVALID_CREDENTIALS)
       }
       throw error

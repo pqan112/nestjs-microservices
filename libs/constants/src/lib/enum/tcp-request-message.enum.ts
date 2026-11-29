@@ -3,6 +3,7 @@ enum INVOICE {
   GET_LIST = 'invoice.get_list',
   UPDATE = 'invoice.update',
   SEND = 'invoice.send',
+  MARK_PAID = 'invoice.mark_paid',
 }
 
 enum PRODUCT {

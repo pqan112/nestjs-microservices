@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "apps/authorizer/src/app/modules/keycloak/services/keycloak-http.service.ts": {
-    "mtime": 1795612189.199883,
-    "seen": 1795612385.7655125,
-    "ast_hash": "13c5bd017b567217b53479b949ba40ab",
+    "mtime": 1795924769.4810965,
+    "seen": 1795930532.401368,
+    "ast_hash": "4ac325ff64d6a57f01700226448faec7",
     "semantic_hash": ""
   },
   "apps/authorizer/src/main.ts": {
@@ -138,9 +138,9 @@
     "semantic_hash": ""
   },
   "apps/bff/src/app/app.module.ts": {
-    "mtime": 1795535329.1903937,
-    "seen": 1795537632.3933058,
-    "ast_hash": "745416a6cea60e44ae77a335b44266b3",
+    "mtime": 1795934287.9450195,
+    "seen": 1795934296.9525824,
+    "ast_hash": "26c74361d930c4a6c41226e24d88a639",
     "semantic_hash": ""
   },
   "apps/bff/src/app/modules/invoice/controllers/invoice.controller.ts": {
@@ -180,21 +180,21 @@
     "semantic_hash": ""
   },
   "apps/bff/src/configuration/configuration.ts": {
-    "mtime": 1795514171.0898707,
-    "seen": 1795528011.3401825,
-    "ast_hash": "9ff19ded4a6c9b3638a6aa8926137475",
+    "mtime": 1795934268.1541069,
+    "seen": 1795934275.7092671,
+    "ast_hash": "b7a1b79f042dadb44818a15dfbc19438",
     "semantic_hash": ""
   },
   "apps/bff/src/configuration/env.config.ts": {
-    "mtime": 1795514171.0808723,
-    "seen": 1795528011.3401847,
-    "ast_hash": "233665654790e12756ef1ff81695d4dc",
+    "mtime": 1795934245.5392241,
+    "seen": 1795934255.98822,
+    "ast_hash": "37b5b972de5eb61e52296465746144a6",
     "semantic_hash": ""
   },
   "apps/bff/src/main.ts": {
-    "mtime": 1795441153.3483942,
-    "seen": 1795441159.2740512,
-    "ast_hash": "df8f7aff477ab5b20e6e1c3f87e80ccd",
+    "mtime": 1795924751.5240152,
+    "seen": 1795930532.4016256,
+    "ast_hash": "f19823ce9d4a4584b2c0042db55cb6fc",
     "semantic_hash": ""
   },
   "apps/bff/tsconfig.app.json": {
@@ -486,9 +486,9 @@
     "semantic_hash": ""
   },
   "libs/constants/src/lib/enum/error-code.enum.ts": {
-    "mtime": 1795622318.3217783,
-    "seen": 1795622342.380003,
-    "ast_hash": "dd114089fcd01aeb9a6e45d89bc7c92b",
+    "mtime": 1795934173.1847942,
+    "seen": 1795934208.0390851,
+    "ast_hash": "85e2d773ceb5944da4d367e6325bd4ba",
     "semantic_hash": ""
   },
   "libs/constants/src/lib/enum/http-message.enum.ts": {
@@ -516,9 +516,9 @@
     "semantic_hash": ""
   },
   "libs/constants/src/lib/enum/tcp-request-message.enum.ts": {
-    "mtime": 1795625279.5749526,
-    "seen": 1795625297.0543497,
-    "ast_hash": "691229dd6b22955035f4bed614bd32fe",
+    "mtime": 1795934151.242003,
+    "seen": 1795934170.703496,
+    "ast_hash": "89811e0cb202fe0ee6ecb9a2b64b6240",
     "semantic_hash": ""
   },
   "libs/constants/src/lib/enum/tcp-service.enum.ts": {
@@ -942,9 +942,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795622021.8608024,
-    "seen": 1795622127.558481,
-    "ast_hash": "b6c5ef047dbdf43f44965bd0096e64cf",
+    "mtime": 1795922669.5377052,
+    "seen": 1795922683.4286394,
+    "ast_hash": "0880e483f36d8bb3bb023e390ac50834",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1074,8 +1074,8 @@
     "semantic_hash": ""
   },
   "apps/bff-mobile/src/main.ts": {
-    "mtime": 1795441161.0253615,
-    "seen": 1795441168.9985042,
+    "mtime": 1795924732.6517143,
+    "seen": 1795930532.4014907,
     "ast_hash": "50a5a7b2d918b19d025ce5b1b936ace9",
     "semantic_hash": ""
   },
@@ -1110,9 +1110,9 @@
     "semantic_hash": ""
   },
   ".claude/rules/database.md": {
-    "mtime": 1795335219.4410279,
-    "seen": 1795335414.9152749,
-    "ast_hash": "4b47b6a6f9701d7a915d99249deec698",
+    "mtime": 1795933828.6900144,
+    "seen": 1795933841.735092,
+    "ast_hash": "488c6f1e5bb06ca5d8cb85ea864ce380",
     "semantic_hash": ""
   },
   ".claude/skills/run-tests/SKILL.md": {
@@ -1284,8 +1284,8 @@
     "semantic_hash": ""
   },
   "libs/interfaces/src/lib/gateway/invoice/invoice.dto.ts": {
-    "mtime": 1795618462.860004,
-    "seen": 1795618470.5422847,
+    "mtime": 1795932042.482586,
+    "seen": 1795932071.0950763,
     "ast_hash": "0c8efdae8204cff71d457cf32371d158",
     "semantic_hash": ""
   },
@@ -1428,9 +1428,9 @@
     "semantic_hash": ""
   },
   "libs/configuration/src/lib/redis.config.ts": {
-    "mtime": 1795618455.4626634,
-    "seen": 1795618462.5283797,
-    "ast_hash": "c684ac22b7c26f0186797c43de20d9f6",
+    "mtime": 1795884006.782727,
+    "seen": 1795884657.841331,
+    "ast_hash": "11b97999b3d2f883a6bdf9624c2ab681",
     "semantic_hash": ""
   },
   "apps/bff/src/configuration/redis/redis.config.ts": {
@@ -1554,8 +1554,8 @@
     "semantic_hash": ""
   },
   "apps/user-access/src/app/modules/user/controllers/user-grpc.controller.ts": {
-    "mtime": 1795613465.5324585,
-    "seen": 1795613469.5607965,
+    "mtime": 1795924797.3708892,
+    "seen": 1795930532.4021297,
     "ast_hash": "7c57de5e8bd3e9ac30ce832a0677ec75",
     "semantic_hash": ""
   },
@@ -1584,9 +1584,9 @@
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/controllers/invoice.controller.ts": {
-    "mtime": 1795622537.0464725,
-    "seen": 1795622559.7647896,
-    "ast_hash": "b6988c11d56139174852c627f12814cb",
+    "mtime": 1795934223.097028,
+    "seen": 1795934232.9533315,
+    "ast_hash": "71a27042baf3075ece1e379ed658b9a8",
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/invoice.module.ts": {
@@ -1596,9 +1596,9 @@
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/mappers/index.ts": {
-    "mtime": 1795710931.4961357,
-    "seen": 1795710937.6859152,
-    "ast_hash": "a38e0740deb2a25c3db60f1d708e58a7",
+    "mtime": 1795933071.811885,
+    "seen": 1795933151.6604202,
+    "ast_hash": "c41c4f737313d3236c13fdeb12eb9ae8",
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/repos/invoice.repo.ts": {
@@ -1608,9 +1608,9 @@
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/invoice/services/invoice.service.ts": {
-    "mtime": 1795710964.1495452,
-    "seen": 1795710970.4128726,
-    "ast_hash": "b93ee3dab09466bbe9a39926bc2f3faa",
+    "mtime": 1795934209.2808292,
+    "seen": 1795934222.1523225,
+    "ast_hash": "c39646ef4c5d4e8087c868bc23f6f4ec",
     "semantic_hash": ""
   },
   "apps/invoice/src/configuration/configuration.ts": {
@@ -1764,9 +1764,9 @@
     "semantic_hash": ""
   },
   "apps/pdf-generator/src/app/modules/invoice/services/invoice-pdf.service.ts": {
-    "mtime": 1795622715.2288399,
-    "seen": 1795622728.5551953,
-    "ast_hash": "bc5cf6ac564976d886d0b967d72240f0",
+    "mtime": 1795931865.4759705,
+    "seen": 1795931915.2085438,
+    "ast_hash": "587d30dc8c32d5a626d85697395b3a1c",
     "semantic_hash": ""
   },
   "apps/media/project.json": {
@@ -1836,8 +1836,8 @@
     "semantic_hash": ""
   },
   "apps/media/src/app/modules/media/controllers/media.controller.ts": {
-    "mtime": 1795662166.731313,
-    "seen": 1795662176.1160085,
+    "mtime": 1795924789.8650856,
+    "seen": 1795930532.4018111,
     "ast_hash": "d4b2211ea98d61038dbffc95d681bbd2",
     "semantic_hash": ""
   },
@@ -1884,15 +1884,45 @@
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/payment/services/stripe.service.ts": {
-    "mtime": 1795711757.480578,
-    "seen": 1795711768.5515223,
-    "ast_hash": "3e67696ea8dcc30d4f96e540b0c91d9d",
+    "mtime": 1795930332.334737,
+    "seen": 1795930532.4017205,
+    "ast_hash": "31e4bce5c68638d99f588ce0363816b0",
     "semantic_hash": ""
   },
   "apps/invoice/src/app/modules/payment/payment.module.ts": {
     "mtime": 1795710616.3311837,
     "seen": 1795710632.4809477,
     "ast_hash": "06e6b7e66cb2819ee21c23121b37e41c",
+    "semantic_hash": ""
+  },
+  "FIX.md": {
+    "mtime": 1795937521.0059595,
+    "seen": 1795937569.6958754,
+    "ast_hash": "dcb67f8e376b22b09b4524ef0f3c4661",
+    "semantic_hash": ""
+  },
+  ".claude/rules/memory-graph.md": {
+    "mtime": 1795921893.217388,
+    "seen": 1795922044.4793622,
+    "ast_hash": "3e76ae046454d1c22874904a33ff39b9",
+    "semantic_hash": ""
+  },
+  "apps/bff/src/app/modules/webhook/webhook.module.ts": {
+    "mtime": 1795934297.959273,
+    "seen": 1795934307.0509934,
+    "ast_hash": "aff1053541d6f155d0062361da1ae59e",
+    "semantic_hash": ""
+  },
+  "apps/bff/src/app/modules/webhook/controllers/webhook.controller.ts": {
+    "mtime": 1795934334.6907382,
+    "seen": 1795934370.2171698,
+    "ast_hash": "96fb3392d8d32df1a7ba9ed2ad22b1cc",
+    "semantic_hash": ""
+  },
+  "apps/bff/src/app/modules/webhook/services/stripe-webhook.service.ts": {
+    "mtime": 1795935606.6739292,
+    "seen": 1795937569.6944842,
+    "ast_hash": "ceb176348ae077d651c5b2f6d0530f97",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

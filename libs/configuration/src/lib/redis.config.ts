@@ -15,7 +15,7 @@ export const redisEnvSchema = z.object({
     .number()
     .int()
     .positive()
-    .default(30 * 60000),
+    .default(30 * 60 * 1000),
 })
 
 export interface RedisConfig {

@@ -39,7 +39,7 @@
 
 ### 3. Topic rules and skills
 
-- Rules in `.claude/rules/` load when matching files are touched: `nestjs-validation.md`, `database.md`, `migrations.md`.
+- Rules in `.claude/rules/` load when matching files are touched: `nestjs-validation.md`, `database.md`, `migrations.md`, `memory-graph.md`.
 - Use the `run-tests` skill to run or fix tests, and the `refactor` skill to refactor code.
 
 ### 4. Limitations
@@ -48,12 +48,20 @@
 
 ## graphify
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+Knowledge graph at `graphify-out/`. Details: `.claude/skills/graphify/SKILL.md`.
 
-Rules:
+- Before the first grep, search or source read for a codebase question, run `graphify query "<question>"`. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for one concept. Put this rule in every subagent prompt that explores code.
+- For broad navigation use `graphify-out/wiki/index.md` if it exists. Read `GRAPH_REPORT.md` only when query/path/explain are not enough.
+- After modifying code, run `graphify update .`.
+- A large diff to the committed `graph.json` is expected. Do not flag it as churn.
 
-- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+## Memory Management (MemoryGraph)
+
+Full rules: `.claude/rules/memory-graph.md`. Read and apply them whenever you plan, design, or write code, and whenever the user adds, changes, or cancels a requirement or decision.
+
+- **Before coding or planning:** Always call the `memorygraph` tool to retrieve the project's active decisions. Completely ignore any nodes marked as `invalidated` or `superseded`.
+- **When the user changes requirements / cancels an old decision:**
+  1. Locate the memory containing the old decision in `memorygraph`.
+  2. You must update the status or create a replacement relationship (`SUPERSEDES` / mark as `invalidated`) for that old memory.
+  3. Save the new decision into `memorygraph` as the single source of truth.
+- Never reapply any logic or rules that have been marked as expired/invalidated.
