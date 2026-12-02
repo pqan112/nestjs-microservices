@@ -1,0 +1,62 @@
+{
+  "format_version": "2.0",
+  "export_version": "1.0",
+  "backend_type": "sqlite",
+  "memory_count": 3,
+  "relationship_count": 0,
+  "memories": [
+    {
+      "id": "38e6d4ac-2c1c-4b61-ab22-a96efc188378",
+      "type": "general",
+      "title": "Rule: never trust FE-derived values when persisting",
+      "content": "Keep FE schema/DTO unchanged. Trust only raw inputs (unitPrice, quantity, vatRate). Recompute total, vatAmount, totalAmount on server before DB save. Added to .claude/rules/database.md. Invoice mapper: unitGross=round2(unitPrice*(1+vat/100)); total=round2(unitGross*quantity).",
+      "summary": null,
+      "tags": [
+        "einvoice",
+        "database",
+        "validation",
+        "invoice"
+      ],
+      "importance": 0.8,
+      "confidence": 0.8,
+      "created_at": "2026-11-29T06:30:42.901976+00:00",
+      "updated_at": "2026-11-29T06:30:42.933031+00:00"
+    },
+    {
+      "id": "de48cae9-fc83-4086-9290-8ba510d140a2",
+      "type": "code_pattern",
+      "title": "Mail invoice: event payload carries all mail data, EJS templates in mail service",
+      "content": "Decision (2026-12-02): QUEUE_TOPICS.INVOICE_SENT payload (InvoiceSentEvent) carries invoiceId, clientName, clientEmail, fileUrl, paymentUrl. Mail service does NOT call invoice service over TCP (no GET_BY_ID round-trip). Mail HTML rendered with ejs in MailService.render from apps/mail/src/app/templates (invoice.ejs inside layout.ejs), copied to dist via webpack assets. Sender name from MAIL_SENDER_NAME (MailConfig.senderName).",
+      "summary": null,
+      "tags": [
+        "kafka",
+        "mail",
+        "ejs",
+        "einvoice",
+        "decision"
+      ],
+      "importance": 0.7,
+      "confidence": 0.8,
+      "created_at": "2026-12-02T16:30:14.027882+00:00",
+      "updated_at": "2026-12-02T16:30:14.029087+00:00"
+    },
+    {
+      "id": "220e4cf9-4f5c-4716-8749-2d6c79cdd774",
+      "type": "code_pattern",
+      "title": "Kafka producer client: KafkaProvider helper, no dynamic KafkaModule",
+      "content": "Decision (2026-12-02): Kafka producer clients are registered with KafkaProvider(QUEUE_SERVICES.X, clientId) from libs/configuration/src/lib/kafka.config.ts inside ClientsModule.registerAsync([...]), same pattern as TcpProvider. Do not create a dynamic KafkaModule/KafkaService lib. Injection token enum QUEUE_SERVICES (libs/constants/src/lib/enum/queue.enum.ts), named after the receiving service. Broker URL comes from kafka config (createKafkaConfig + kafkaEnvSchema in app env). ClientsModule auto-closes the client on app shutdown; services only await client.connect() in onModuleInit.",
+      "summary": null,
+      "tags": [
+        "kafka",
+        "nestjs",
+        "decision",
+        "einvoice"
+      ],
+      "importance": 0.7,
+      "confidence": 0.8,
+      "created_at": "2026-12-02T15:36:24.431654+00:00",
+      "updated_at": "2026-12-02T15:36:24.455370+00:00"
+    }
+  ],
+  "relationships": []
+}

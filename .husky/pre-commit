@@ -11,3 +11,26 @@ if [ $? -ne 0 ]; then
 fi
 
 git add graphify-out/
+
+echo "Exporting MemoryGraph decisions..."
+
+# DB của memorygraph là global (~/.memorygraph), chỉ giữ memory có tag einvoice; bỏ export_date để tránh diff mỗi commit.
+memorygraph export --format json --output memorygraph-out/memories.json > /dev/null 2>&1 &&
+  node -e "
+    const fs = require('fs')
+    const file = 'memorygraph-out/memories.json'
+    const { export_date, ...data } = JSON.parse(fs.readFileSync(file, 'utf8'))
+    data.memories = data.memories.filter((m) => m.tags?.includes('einvoice'))
+    const ids = new Set(data.memories.map((m) => m.id))
+    data.relationships = data.relationships.filter((r) => ids.has(r.from_memory_id) && ids.has(r.to_memory_id))
+    data.memory_count = data.memories.length
+    data.relationship_count = data.relationships.length
+    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n')
+  "
+
+if [ $? -ne 0 ]; then
+  echo "MemoryGraph export failed. Commit aborted."
+  exit 1
+fi
+
+git add memorygraph-out/

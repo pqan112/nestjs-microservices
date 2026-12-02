@@ -11,3 +11,7 @@ export enum QUEUE_SERVICES {
 export enum QUEUE_CLIENTS {
   INVOICE = 'invoice',
 }
+
+export enum QUEUE_TOPICS {
+  INVOICE_SENT = 'invoice-sent',
+}

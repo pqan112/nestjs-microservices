@@ -20,7 +20,8 @@ import { toResponse } from '@common/schemas/mongo.mapper'
 import { createCheckoutSessionMapping, invoiceRequestMapping } from '../mappers'
 import { StripeService } from '../../payment/services/stripe.service'
 import { ClientKafka } from '@nestjs/microservices'
-import { QUEUE_SERVICES } from '@common/constants/enum/queue.enum'
+import { QUEUE_SERVICES, QUEUE_TOPICS } from '@common/constants/enum/queue.enum'
+import { InvoiceSentEvent } from '@common/interfaces/common'
 
 @Injectable()
 export class InvoiceService implements OnModuleInit {
@@ -87,9 +88,12 @@ export class InvoiceService implements OnModuleInit {
       fileUrl,
     })
 
-    this.mailClient.emit('invoice-sent', {
+    this.mailClient.emit<void, InvoiceSentEvent>(QUEUE_TOPICS.INVOICE_SENT, {
       invoiceId,
+      clientName: invoice.client.name,
       clientEmail: invoice.client.email,
+      fileUrl,
+      paymentUrl: checkout.url,
     })
 
     return checkout.url
