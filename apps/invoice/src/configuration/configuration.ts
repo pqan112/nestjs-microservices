@@ -1,4 +1,5 @@
 import { createAppConfig } from '@common/configuration/app.config'
+import { createKafkaConfig } from '@common/configuration/kafka.config'
 import { createStripeConfig } from '@common/configuration/stripe.config'
 import { createTcpConfig } from '@common/configuration/tcp.config'
 import { TCP_SERVICES } from '@common/constants/enum/tcp-service.enum'
@@ -12,4 +13,5 @@ export const allConfigs = [
     TCP_SERVICES.MEDIA_SERVICE,
   ]),
   createStripeConfig(getEnv),
+  createKafkaConfig(getEnv),
 ]

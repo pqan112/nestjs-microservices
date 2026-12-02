@@ -1,4 +1,10 @@
-import { BadRequestException, Inject, Injectable, NotFoundException } from '@nestjs/common'
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+  OnModuleInit,
+} from '@nestjs/common'
 import { firstValueFrom } from 'rxjs'
 import { ERROR_CODE } from '@common/constants/enum/error-code.enum'
 import { InvoiceRepo } from '../repos/invoice.repo'
@@ -13,15 +19,22 @@ import { CreateInvoiceRequestDto } from '@common/interfaces/gateway/invoice'
 import { toResponse } from '@common/schemas/mongo.mapper'
 import { createCheckoutSessionMapping, invoiceRequestMapping } from '../mappers'
 import { StripeService } from '../../payment/services/stripe.service'
+import { ClientKafka } from '@nestjs/microservices'
+import { QUEUE_SERVICES } from '@common/constants/enum/queue.enum'
 
 @Injectable()
-export class InvoiceService {
+export class InvoiceService implements OnModuleInit {
   constructor(
     private readonly invoiceRepo: InvoiceRepo,
     @Inject(TCP_SERVICES.PDF_GENERATOR_SERVICE) private readonly pdfGeneratorClient: TcpClient,
     @Inject(TCP_SERVICES.MEDIA_SERVICE) private readonly mediaClient: TcpClient,
+    @Inject(QUEUE_SERVICES.MAIL_SERVICE) private readonly mailClient: ClientKafka,
     private readonly stripeService: StripeService
   ) {}
+
+  async onModuleInit() {
+    await this.mailClient.connect()
+  }
 
   async create(params: CreateInvoiceRequestDto) {
     const data = invoiceRequestMapping(params)
@@ -72,6 +85,11 @@ export class InvoiceService {
       status: INVOICE_STATUS.SENT,
       supervisorId: userId ?? undefined,
       fileUrl,
+    })
+
+    this.mailClient.emit('invoice-sent', {
+      invoiceId,
+      clientEmail: invoice.client.email,
     })
 
     return checkout.url
