@@ -2,7 +2,7 @@
   "format_version": "2.0",
   "export_version": "1.0",
   "backend_type": "sqlite",
-  "memory_count": 3,
+  "memory_count": 6,
   "relationship_count": 0,
   "memories": [
     {
@@ -21,6 +21,59 @@
       "confidence": 0.8,
       "created_at": "2026-11-29T06:30:42.901976+00:00",
       "updated_at": "2026-11-29T06:30:42.933031+00:00"
+    },
+    {
+      "id": "f3b7b5a6-c07a-4ea1-acfe-94b9eb8da751",
+      "type": "code_pattern",
+      "title": "Send invoice saga compensations",
+      "content": "Decision (2026-12-03): follows github thanhmati/einvoice-backend commit 1ac8896. Media UPLOAD_FILE returns UploadFileTcpResponse {url, publicId}; TCP message MEDIA.DESTROY_FILE (data: publicId) deletes via cloudinary.uploader.destroy. Saga compensations: UPLOAD_FILE -> DESTROY_FILE(filePublicId); CREATE_PAYMENT -> StripeService.expireCheckoutSession(sessionId); UPDATE_INVOICE -> status CREATED, supervisorId null, fileUrl null (kept even though it is the last step, for consistency and future steps). invoiceSchema and invoiceResponseSchema use .nullish() for supervisorId/fileUrl. Compensations throw on error (not swallowed) so saga ends FAILED. DEMO_SAGA step not added.",
+      "summary": null,
+      "tags": [
+        "saga",
+        "invoice",
+        "media",
+        "stripe",
+        "einvoice",
+        "decision"
+      ],
+      "importance": 0.7,
+      "confidence": 0.8,
+      "created_at": "2026-12-03T10:16:41.869464+00:00",
+      "updated_at": "2026-12-03T10:21:29.893924+00:00"
+    },
+    {
+      "id": "3fe32322-51f8-47ba-bd2e-0937a4e8b458",
+      "type": "code_pattern",
+      "title": "Send invoice runs through saga (SendInvoiceSagaSteps)",
+      "content": "Decision (2026-12-03): InvoiceService.send follows github thanhmati/einvoice-backend commit 2c6a635. Validation (not found / not CREATED) stays before the saga. Steps live in provider SendInvoiceSagaSteps (apps/invoice/src/app/modules/invoice/sagas/send-invoice-saga-steps.service.ts), getSteps(invoice): GENERATE_PDF, UPLOAD_FILE, CREATE_PAYMENT, UPDATE_INVOICE, names from enum SEND_INVOICE_STEP (saga.enum.ts), no hardcoded strings. Context type SendInvoiceSagaContext lives in that file. No compensations yet (same as reference). Kafka INVOICE_SENT emit stays after saga completes, in InvoiceService.",
+      "summary": null,
+      "tags": [
+        "saga",
+        "invoice",
+        "einvoice",
+        "decision"
+      ],
+      "importance": 0.7,
+      "confidence": 0.8,
+      "created_at": "2026-12-03T09:58:11.149528+00:00",
+      "updated_at": "2026-12-03T09:58:11.149702+00:00"
+    },
+    {
+      "id": "7bbacf3b-025a-4b3a-a333-e3416e7284e1",
+      "type": "code_pattern",
+      "title": "Saga orchestration lib: native mongodb, collection saga",
+      "content": "Decision (2026-12-03): libs/saga-orchestration (alias @common/saga-orchestration/*) follows github thanhmati/einvoice-backend commit 7e4babc, ported to native mongodb driver. SagaRepo keeps the reference API: create (PENDING, sagaId pre-generated into context), findById, updateStatus, updateCurrentStep, updateContext, markStepRunning/Completed(data)/Failed/Compensating/Compensated. Saga doc stores currentStep and per-step data. Deviations kept on purpose: single SAGA_STATUS enum for saga+steps (values identical); steps throw instead of returning {success:false}; saga ends FAILED (not COMPENSATED) if any compensation throws, and that step is marked FAILED. Not wired into InvoiceService.send yet (user asked for setup only).",
+      "summary": null,
+      "tags": [
+        "saga",
+        "mongodb",
+        "einvoice",
+        "decision"
+      ],
+      "importance": 0.7,
+      "confidence": 0.8,
+      "created_at": "2026-12-03T09:15:17.875106+00:00",
+      "updated_at": "2026-12-03T09:23:06.417419+00:00"
     },
     {
       "id": "de48cae9-fc83-4086-9290-8ba510d140a2",

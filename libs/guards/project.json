@@ -5,5 +5,12 @@
   "projectType": "library",
   "tags": [],
   "// targets": "to see all targets run: nx show project guards --web",
-  "targets": {}
+  "targets": {
+    "lint": {},
+    "test": {
+      "options": {
+        "passWithNoTests": true
+      }
+    }
+  }
 }

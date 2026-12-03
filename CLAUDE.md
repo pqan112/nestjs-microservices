@@ -27,6 +27,7 @@
 
 - pakage manager: pnpm.
 - Use Nx commands to manage and run projects.
+- Before adding a cache or skip check to a script or hook (e.g. `.husky/pre-commit`), time the check against a full run. Keep the check only if it is faster; otherwise always run the full step.
 
 ### 2. Code Quality
 

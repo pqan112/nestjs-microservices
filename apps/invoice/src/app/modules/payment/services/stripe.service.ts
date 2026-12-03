@@ -38,4 +38,8 @@ export class StripeService {
     })
     return { url: session.url, sessionId: session.id }
   }
+
+  async expireCheckoutSession(sessionId: string) {
+    await this.stripe.checkout.sessions.expire(sessionId)
+  }
 }

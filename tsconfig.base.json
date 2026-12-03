@@ -44,6 +44,9 @@
       "@common/decorators/*": [
         "./libs/decorators/src/lib/*"
       ],
+      "@common/saga-orchestration/*": [
+        "./libs/saga-orchestration/src/lib/*"
+      ],
       "@common/schemas/*": [
         "./libs/schemas/src/lib/*"
       ],

@@ -23,8 +23,9 @@ export const invoiceSchema = baseSchema.extend({
   vatAmount: z.number(),
   status: z.enum(INVOICE_STATUS).default(INVOICE_STATUS.CREATED),
   items: z.array(itemSchema),
-  supervisorId: z.string().optional(),
-  fileUrl: z.string().optional(),
+  // nullish: compensate của saga gửi invoice set null để xoá giá trị.
+  supervisorId: z.string().nullish(),
+  fileUrl: z.string().nullish(),
 })
 
 export type Client = z.infer<typeof clientSchema>

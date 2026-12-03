@@ -9,6 +9,8 @@ import { PaymentModule } from '../payment/payment.module'
 import { InvoiceController } from './controllers/invoice.controller'
 import { InvoiceRepo } from './repos/invoice.repo'
 import { InvoiceService } from './services/invoice.service'
+import { SendInvoiceSagaSteps } from './sagas/send-invoice-saga-steps.service'
+import { SagaOrchestrationModule } from '@common/saga-orchestration/saga-orchestration.module'
 
 @Module({
   imports: [
@@ -19,8 +21,9 @@ import { InvoiceService } from './services/invoice.service'
       KafkaProvider(QUEUE_SERVICES.MAIL_SERVICE, QUEUE_CLIENTS.INVOICE),
     ]),
     PaymentModule,
+    SagaOrchestrationModule,
   ],
   controllers: [InvoiceController],
-  providers: [InvoiceRepo, InvoiceService],
+  providers: [InvoiceRepo, InvoiceService, SendInvoiceSagaSteps],
 })
 export class InvoiceModule {}

@@ -1,5 +1,5 @@
 pnpm lint-staged
-pnpm nx affected -t typecheck lint
+pnpm nx affected -t typecheck lint test
 
 echo "Updating Graphify knowledge graph..."
 
@@ -12,6 +12,13 @@ fi
 
 git add graphify-out/
 
+MEMORY_DB="${MEMORY_SQLITE_PATH:-$HOME/.memorygraph/memory.db}"
+MEMORY_OUT=memorygraph-out/memories.json
+
+# So mtime (~0.5s) rẻ hơn export (~3s): DB không đổi thì bỏ qua.
+if [ -f "$MEMORY_OUT" ] && [ ! "$MEMORY_DB" -nt "$MEMORY_OUT" ]; then
+  echo "MemoryGraph unchanged, skip export."
+else
 echo "Exporting MemoryGraph decisions..."
 
 # DB của memorygraph là global (~/.memorygraph), chỉ giữ memory có tag einvoice; bỏ export_date để tránh diff mỗi commit.
@@ -34,3 +41,4 @@ if [ $? -ne 0 ]; then
 fi
 
 git add memorygraph-out/
+fi

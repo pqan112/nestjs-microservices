@@ -57,8 +57,8 @@ export const invoiceResponseSchema = baseEntityResponseSchema.extend({
   totalAmount: z.number(),
   vatAmount: z.number(),
   status: z.enum(INVOICE_STATUS),
-  supervisorId: z.string().optional(),
-  fileUrl: z.string().optional(),
+  supervisorId: z.string().nullish(),
+  fileUrl: z.string().nullish(),
 })
 
 export class InvoiceResponseDto extends createZodDto(invoiceResponseSchema) {}

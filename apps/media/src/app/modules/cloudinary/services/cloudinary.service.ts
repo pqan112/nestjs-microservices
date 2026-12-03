@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config'
 import { v2 as cloudinary } from 'cloudinary'
 import streamifier from 'streamifier'
 import { CLOUDINARY_CONFIG, type CloudinaryConfig } from '@common/configuration/cloudinary.config'
+import type { UploadFileTcpResponse } from '@common/interfaces/tcp/media'
 
 @Injectable()
 export class CloudinaryService {
@@ -10,7 +11,7 @@ export class CloudinaryService {
     cloudinary.config(config.getOrThrow<CloudinaryConfig>(CLOUDINARY_CONFIG))
   }
 
-  uploadFile(fileBuffer: Buffer, fileName: string): Promise<string> {
+  uploadFile(fileBuffer: Buffer, fileName: string): Promise<UploadFileTcpResponse> {
     return new Promise((resolve, reject) => {
       const uploadStream = cloudinary.uploader.upload_stream(
         {
@@ -22,10 +23,18 @@ export class CloudinaryService {
           if (error || !result) {
             return reject(error ?? new Error('Cloudinary upload returned no result'))
           }
-          resolve(result.secure_url)
+          resolve({ url: result.secure_url, publicId: result.public_id })
         }
       )
       streamifier.createReadStream(fileBuffer).pipe(uploadStream)
     })
+  }
+
+  // 'not found' cũng coi là thành công: file đã không còn, compensate chạy lại nhiều lần vẫn an toàn.
+  async deleteFile(publicId: string): Promise<void> {
+    const { result } = await cloudinary.uploader.destroy(publicId)
+    if (result !== 'ok' && result !== 'not found') {
+      throw new Error(`Cloudinary destroy ${publicId} failed: ${result}`)
+    }
   }
 }
