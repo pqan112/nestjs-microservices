@@ -77,13 +77,23 @@ export class AllExceptionFilter implements ExceptionFilter {
     }
 
     const statusCode = exception.getStatus()
-    const body = exception.getResponse() as { message?: unknown; error?: string }
+    const body = exception.getResponse() as { message?: unknown; error?: unknown }
 
     // CustomZodValidationPipe passes the zod issues as an array. ResponseDto.message must be a
     // string, so keep the issues as `data` and use the short `error` label as the message.
     if (Array.isArray(body.message)) {
-      return { statusCode, message: body.error ?? exception.message, data: body.message }
+      const error = typeof body.error === 'string' ? body.error : undefined
+      return { statusCode, message: error ?? exception.message, data: body.message }
     }
-    return { statusCode, message: exception.message, data: null }
+
+    // keep extra fields of an object body as `data` (e.g. terminus health check details);
+    // the default Nest body { message, error: string, statusCode } still gives data: null
+    const {
+      message: _message,
+      statusCode: _statusCode,
+      ...rest
+    } = typeof body === 'object' ? (body as Record<string, unknown>) : {}
+    if (typeof rest.error === 'string') delete rest.error
+    return { statusCode, message: exception.message, data: Object.keys(rest).length ? rest : null }
   }
 }

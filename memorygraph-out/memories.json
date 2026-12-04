@@ -2,7 +2,7 @@
   "format_version": "2.0",
   "export_version": "1.0",
   "backend_type": "sqlite",
-  "memory_count": 8,
+  "memory_count": 10,
   "relationship_count": 0,
   "memories": [
     {
@@ -109,6 +109,43 @@
       "confidence": 0.8,
       "created_at": "2026-12-02T15:36:24.431654+00:00",
       "updated_at": "2026-12-02T15:36:24.455370+00:00"
+    },
+    {
+      "id": "6ee774d1-e267-4c6a-9c49-29aa3d0fb87c",
+      "type": "code_pattern",
+      "title": "BFF health check (terminus) liveness/readiness/startup",
+      "content": "Decision (2026-12-04): apps/bff HealthModule follows github thanhmati/einvoice-backend commit ad2a209, adapted: @nestjs/terminus ^12.2.0; routes /health/liveness|readiness|startup are @Public(). Readiness pings every service registered in the bff tcp and grpc config namespaces (no hardcoded list; grpc pinged as TCP host:port) plus redis (REDIS_CONFIG). Error details: done in AllExceptionFilter (not ExceptionInterceptor): HttpException object body extra fields (except message, statusCode, string error) become data; default Nest bodies still give data null.",
+      "summary": null,
+      "tags": [
+        "health",
+        "terminus",
+        "bff",
+        "einvoice",
+        "decision"
+      ],
+      "importance": 0.6,
+      "confidence": 0.8,
+      "created_at": "2026-12-04T16:34:13.467805+00:00",
+      "updated_at": "2026-12-04T16:34:13.468339+00:00"
+    },
+    {
+      "id": "40d27eb6-c8ba-4545-91aa-556a40a67bd9",
+      "type": "code_pattern",
+      "title": "E2E test app einvoice-e2e (HTTP via bff)",
+      "content": "Decision (2026-12-04): apps/einvoice-e2e follows github thanhmati/einvoice-backend commit 3f08081, adapted: jest.config.cts (like product), no eslint.config.mjs (repo uses oxlint), DTO imports are `import type` (@nestjs/* v12 ESM-only breaks ts-jest commonjs), no access-token console.log, client email uses example.com, timeout 30s (send saga runs puppeteer+cloudinary+stripe). ROLE_ID.ADMINISTRATOR in libs/constants role.enum.ts = seeded admin role _id 68a3f2f1b3e811435a8ad004. Target `e2e` (not `test`, excluded from @nx/jest plugin in nx.json) dependsOn serve of invoice,bff,authorizer,user-access,mail,media,pdf-generator; axios baseURL http://localhost:3300/api/v1. Needs infra (mongo, kafka, redis, keycloak, seeded roles) running. Run: pnpm nx e2e einvoice-e2e.",
+      "summary": null,
+      "tags": [
+        "test",
+        "jest",
+        "e2e",
+        "einvoice",
+        "decision",
+        "invoice"
+      ],
+      "importance": 0.6,
+      "confidence": 0.8,
+      "created_at": "2026-12-04T08:40:52.953710+00:00",
+      "updated_at": "2026-12-04T08:40:52.954070+00:00"
     },
     {
       "id": "91ea8dee-81a2-4f63-87e2-4ed03abb7757",

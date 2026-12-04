@@ -14,6 +14,7 @@ import { InvoiceModule } from './modules/invoice/invoice.module'
 import { ProductModule } from './modules/product/product.module'
 import { UserModule } from './modules/user/user.module'
 import { WebhookModule } from './modules/webhook/webhook.module'
+import { HealthModule } from './modules/health/health.module'
 import { UserGuard } from '@common/guards/user.guard'
 import { ClientsModule } from '@nestjs/microservices'
 import { RedisProvider } from '@common/configuration/redis.config'
@@ -30,6 +31,7 @@ import { PermissionGuard } from '@common/guards/permission.guard'
     ProductModule,
     UserModule,
     WebhookModule,
+    HealthModule,
     // UserGuard requires gRPC connection to Authorizer service
     ClientsModule.registerAsync([GrpcProvider(GRPC_SERVICES.AUTHORIZER_SERVICE)]),
     RedisProvider,
