@@ -65,6 +65,12 @@
         "passWithNoTests": true
       }
     },
+    "test-integration": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "jest -c apps/product/jest.config.cts --testPathIgnorePatterns=/node_modules/ --testPathPatterns=integration"
+      }
+    },
     "typecheck": {},
     "lint": {},
     "migration-generate": {
