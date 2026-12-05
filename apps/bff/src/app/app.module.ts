@@ -1,5 +1,6 @@
 import { createConfigModule } from '@common/configuration/base.config'
 import { createLoggerModule } from '@common/observability/logger.module'
+import { MetricsModule } from '@common/observability/metrics.module'
 import { AllExceptionFilter } from '@common/filters/all-exceptions.filter'
 import { ExceptionInterceptor } from '@common/interceptors/exception.interceptor'
 import { LoggerMiddleware } from '@common/middlewares/logger.middleware'
@@ -34,6 +35,7 @@ import { PermissionGuard } from '@common/guards/permission.guard'
     UserModule,
     WebhookModule,
     HealthModule,
+    MetricsModule,
     // UserGuard requires gRPC connection to Authorizer service
     ClientsModule.registerAsync([GrpcProvider(GRPC_SERVICES.AUTHORIZER_SERVICE)]),
     RedisProvider,

@@ -93,7 +93,7 @@ export class AllExceptionFilter implements ExceptionFilter {
       statusCode: _statusCode,
       ...rest
     } = typeof body === 'object' ? (body as Record<string, unknown>) : {}
-    if (typeof rest.error === 'string') delete rest.error
+    if (typeof rest['error'] === 'string') delete rest['error']
     return { statusCode, message: exception.message, data: Object.keys(rest).length ? rest : null }
   }
 }

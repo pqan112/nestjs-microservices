@@ -11,7 +11,7 @@ export const baseEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   GLOBAL_PREFIX: z.string().min(1),
   // Đẩy log thẳng lên Loki (pino-loki); tắt mặc định để chạy local không cần Loki.
-  ENABLE_LOKI_PUSH: z.stringbool().default(false),
+  ENABLE_LOKI_PUSH: z.coerce.boolean().default(false),
   LOKI_HOST: z.url().default('http://localhost:3100'),
 })
 
