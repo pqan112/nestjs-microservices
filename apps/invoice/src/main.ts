@@ -1,6 +1,7 @@
 import 'reflect-metadata'
 import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
+import { Logger as PinoLogger } from 'nestjs-pino'
 import { AppModule } from './app/app.module'
 import { MicroserviceOptions, Transport } from '@nestjs/microservices'
 import { ConfigService } from '@nestjs/config'
@@ -9,7 +10,8 @@ import { TCP_SERVICES } from '@common/constants/enum/tcp-service.enum'
 import { APP_CONFIG, AppConfig } from '@common/configuration/app.config'
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule)
+  const app = await NestFactory.create(AppModule, { bufferLogs: true })
+  app.useLogger(app.get(PinoLogger))
   const config = app.get(ConfigService)
   const appCfg = config.getOrThrow<AppConfig>(APP_CONFIG)
 

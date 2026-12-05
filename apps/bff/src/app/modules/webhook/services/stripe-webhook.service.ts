@@ -33,8 +33,18 @@ export class StripeWebhookService {
     const invoiceId = session.metadata?.invoiceId
 
     this.logger.log(`Selected event: ${event.id} type: ${event.type} invoiceId: ${invoiceId}`)
+    // Đã thu tiền mà không có invoiceId thì invoice không bao giờ chuyển PAID, cần đối soát tay.
+    if (!invoiceId) {
+      this.logger.error(`Event ${event.id}: session ${session.id} has no invoiceId in metadata`)
+      return
+    }
     // Async payment methods fire this event before the money arrives
-    if (!invoiceId || session.payment_status !== 'paid') return
+    if (session.payment_status !== 'paid') {
+      this.logger.warn(
+        `Event ${event.id}: invoice ${invoiceId} not paid yet (${session.payment_status})`
+      )
+      return
+    }
 
     await sendTcpRequest<unknown, string>(
       this.invoiceClient,
@@ -42,6 +52,7 @@ export class StripeWebhookService {
       processId,
       invoiceId
     )
+    this.logger.log(`Invoice ${invoiceId} marked paid from event ${event.id}`)
   }
 
   private verifySignature(rawBody: Buffer | undefined, signature: string) {

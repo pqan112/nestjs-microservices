@@ -53,7 +53,13 @@ export class MailService {
   }
 
   private async send(options: SendMailOptions) {
-    const info = await this.transporter.sendMail({ from: this.from, ...options })
-    this.logger.log(`Mail sent to ${options.to}: ${info.messageId}`)
+    try {
+      const info = await this.transporter.sendMail({ from: this.from, ...options })
+      this.logger.log(`Mail sent to ${options.to}: ${info.messageId}`)
+    } catch (error) {
+      // Không throw: event Kafka lỗi sẽ không được commit và bị retry mãi, chặn các mail sau trên cùng partition.
+      // Lỗi SMTP hoặc tải attachment từ URL Cloudinary
+      this.logger.error(`Mail "${options.subject}" to ${options.to} failed`, error)
+    }
   }
 }

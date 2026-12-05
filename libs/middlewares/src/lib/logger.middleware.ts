@@ -9,7 +9,8 @@ export class LoggerMiddleware implements NestMiddleware {
   use(req: Request, res: Response, next: NextFunction) {
     const startTime = Date.now()
     const { method, originalUrl, body } = req
-    const processId = getProcessId()
+    // pino-http (LoggerModule) chạy trước và đã gán req.id, dùng chung để log cùng processId
+    const processId = (req as Request & { id?: string }).id ?? getProcessId()
 
     ;(req as any)[MetadataKeys.PROCESS_ID] = processId
     ;(req as any)[MetadataKeys.START_TIME] = startTime

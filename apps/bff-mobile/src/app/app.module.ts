@@ -1,4 +1,5 @@
 import { createConfigModule } from '@common/configuration/base.config'
+import { createLoggerModule } from '@common/observability/logger.module'
 import { GrpcProvider } from '@common/configuration/grpc.config'
 import { GRPC_SERVICES } from '@common/constants/enum/grpc-service.enum'
 import { AllExceptionFilter } from '@common/filters/all-exceptions.filter'
@@ -17,6 +18,7 @@ import { ProductModule } from './modules/product/product.module'
 @Module({
   imports: [
     createConfigModule(validateEnv, allConfigs),
+    createLoggerModule('bff-mobile'),
     ProductModule,
     // UserGuard requires gRPC connection to Authorizer service
     ClientsModule.registerAsync([GrpcProvider(GRPC_SERVICES.AUTHORIZER_SERVICE)]),

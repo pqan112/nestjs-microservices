@@ -55,6 +55,9 @@
       ],
       "@common/guards/*": [
         "./libs/guards/src/lib/*"
+      ],
+      "@common/observability/*": [
+        "./libs/observability/src/lib/*"
       ]
     },
     "strict": false,

@@ -1,6 +1,7 @@
 import 'reflect-metadata'
 import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
+import { Logger as PinoLogger } from 'nestjs-pino'
 import { ConfigService } from '@nestjs/config'
 import { MicroserviceOptions, Transport } from '@nestjs/microservices'
 import { AppModule } from './app/app.module'
@@ -9,7 +10,8 @@ import { KAFKA_CONFIG, KafkaConfig } from '@common/configuration/kafka.config'
 import { QUEUE_GROUPS } from '@common/constants/enum/queue.enum'
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule)
+  const app = await NestFactory.create(AppModule, { bufferLogs: true })
+  app.useLogger(app.get(PinoLogger))
   const config = app.get(ConfigService)
   const appCfg = config.getOrThrow<AppConfig>(APP_CONFIG)
   const kafkaCfg = config.getOrThrow<KafkaConfig>(KAFKA_CONFIG)

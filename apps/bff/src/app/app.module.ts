@@ -1,4 +1,5 @@
 import { createConfigModule } from '@common/configuration/base.config'
+import { createLoggerModule } from '@common/observability/logger.module'
 import { AllExceptionFilter } from '@common/filters/all-exceptions.filter'
 import { ExceptionInterceptor } from '@common/interceptors/exception.interceptor'
 import { LoggerMiddleware } from '@common/middlewares/logger.middleware'
@@ -26,6 +27,7 @@ import { PermissionGuard } from '@common/guards/permission.guard'
 @Module({
   imports: [
     createConfigModule(validateEnv, allConfigs),
+    createLoggerModule('bff'),
     AuthorizerModule,
     InvoiceModule,
     ProductModule,
