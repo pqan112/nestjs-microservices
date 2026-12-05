@@ -66,3 +66,4 @@ Full rules: `.claude/rules/memory-graph.md`. Read and apply them whenever you pl
   2. You must update the status or create a replacement relationship (`SUPERSEDES` / mark as `invalidated`) for that old memory.
   3. Save the new decision into `memorygraph` as the single source of truth.
 - Never reapply any logic or rules that have been marked as expired/invalidated.
+- **If a `memorygraph` call hangs for more than 45 seconds:** stop waiting on it (race it against a 45s timeout, never `await` it bare alongside other reads) and rerun the code-reading step without the `memorygraph` call. Continue the task; report that `memorygraph` was skipped.
