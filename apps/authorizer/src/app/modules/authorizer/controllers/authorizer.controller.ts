@@ -2,6 +2,7 @@ import { TCP_REQUEST_MESSAGE } from '@common/constants/enum/tcp-request-message.
 import { ProcessId } from '@common/decorators/process-id.decorator'
 import { RequestParams } from '@common/decorators/request-param.decorator'
 import { TcpLoggingInterceptor } from '@common/interceptors/tcp-logging.interceptor'
+import { TcpTracingInterceptor } from '@common/interceptors/tcp-tracing.interceptor'
 import { LoginRequestDto } from '@common/interfaces/gateway/authorizer'
 import { TcpSuccess } from '@common/interfaces/tcp/common/tcp-response.interface'
 import { Controller, UseInterceptors } from '@nestjs/common'
@@ -9,7 +10,7 @@ import { MessagePattern } from '@nestjs/microservices'
 import { AuthorizerService } from '../services/authorizer.service'
 
 @Controller()
-@UseInterceptors(TcpLoggingInterceptor)
+@UseInterceptors(TcpLoggingInterceptor, TcpTracingInterceptor)
 export class AuthorizerController {
   constructor(private readonly authorizerService: AuthorizerService) {}
 

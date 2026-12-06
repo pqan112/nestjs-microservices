@@ -6,10 +6,11 @@ import { RequestParams } from '@common/decorators/request-param.decorator'
 import { CreateKeycloakUserTcpReq } from '@common/interfaces/tcp/authorizer'
 import { TcpResponse, TcpSuccess } from '@common/interfaces/tcp/common/tcp-response.interface'
 import { TcpLoggingInterceptor } from '@common/interceptors/tcp-logging.interceptor'
+import { TcpTracingInterceptor } from '@common/interceptors/tcp-tracing.interceptor'
 import { UseInterceptors } from '@nestjs/common'
 
 @Controller()
-@UseInterceptors(TcpLoggingInterceptor)
+@UseInterceptors(TcpLoggingInterceptor, TcpTracingInterceptor)
 export class KeycloakController {
   constructor(private readonly keycloakHttpService: KeycloakHttpService) {}
 

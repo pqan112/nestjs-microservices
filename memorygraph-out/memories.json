@@ -2,7 +2,7 @@
   "format_version": "2.0",
   "export_version": "1.0",
   "backend_type": "sqlite",
-  "memory_count": 10,
+  "memory_count": 13,
   "relationship_count": 0,
   "memories": [
     {
@@ -21,6 +21,46 @@
       "confidence": 0.8,
       "created_at": "2026-11-29T06:30:42.901976+00:00",
       "updated_at": "2026-11-29T06:30:42.933031+00:00"
+    },
+    {
+      "id": "ce2093c7-8163-4520-8b31-713d6502630a",
+      "type": "code_pattern",
+      "title": "TCP trace context propagation (serializer + interceptor)",
+      "content": "Decision (2026-12-06): follows github thanhmati/einvoice-backend commit 7f4092b, adapted: instead of Proxy-wrapping ClientProxy and changing every module to providers + RequestParams to request.data.data, TcpProvider (libs/configuration tcp.config.ts) passes serializer: new TcpTracingSerializer() (libs/observability/src/lib/tracing/tcp-tracing.serializer.ts). Serializer injects W3C carrier as packet.data.__tracing__ (TRACE_CARRIER_KEY) next to processId/data, only when an active trace exists and data is a plain object; payload shape unchanged so RequestParams/ProcessId untouched. Server: TcpTracingInterceptor (libs/interceptors/src/lib/tcp-tracing.interceptor.ts) extracts it and runs next.handle() inside context.with (Nest binds async scope at handle() call). Applied next to TcpLoggingInterceptor on all TCP controllers. gRPC/Kafka/HTTP propagate via auto-instrumentation. No server span created.",
+      "summary": null,
+      "tags": [
+        "otel",
+        "opentelemetry",
+        "tracing",
+        "tcp",
+        "propagation",
+        "einvoice",
+        "decision"
+      ],
+      "importance": 0.7,
+      "confidence": 0.8,
+      "created_at": "2026-12-06T10:02:18.740536+00:00",
+      "updated_at": "2026-12-06T10:02:18.740592+00:00"
+    },
+    {
+      "id": "d7da8e16-5a38-4a3a-ab80-b395ed2a4bf2",
+      "type": "code_pattern",
+      "title": "OpenTelemetry tracing via NodeSDK (libs/observability tracing)",
+      "content": "Decision (2026-12-06): follows github thanhmati/einvoice-backend commit 2bca686, adapted: OTel 3.x line removed NodeTracerProvider, so libs/observability/src/lib/tracing/tracing.ts initTracing(serviceName) uses NodeSDK from @opentelemetry/sdk-node ^0.302 + getNodeAutoInstrumentations, traces only (metricReaders: [], logRecordProcessors: []), default OTLP HTTP exporter via OTEL_EXPORTER_OTLP_ENDPOINT (default localhost:4318 = Tempo). Deps: @opentelemetry/api, auto-instrumentations-node, sdk-node only. Each app has src/tracing.ts calling initTracing(\"<app>-service\"), imported as the FIRST import of main.ts (before reflect-metadata) so instrumentations patch mongodb/pg/kafkajs/ioredis. SIGTERM: process.once + sdk.shutdown, no process.exit (Nest enableShutdownHooks re-kills). bff-mobile included.",
+      "summary": null,
+      "tags": [
+        "otel",
+        "opentelemetry",
+        "tracing",
+        "tempo",
+        "observability",
+        "einvoice",
+        "decision"
+      ],
+      "importance": 0.7,
+      "confidence": 0.8,
+      "created_at": "2026-12-06T09:46:04.306667+00:00",
+      "updated_at": "2026-12-06T09:46:04.307641+00:00"
     },
     {
       "id": "f3b7b5a6-c07a-4ea1-acfe-94b9eb8da751",
@@ -109,6 +149,26 @@
       "confidence": 0.8,
       "created_at": "2026-12-02T15:36:24.431654+00:00",
       "updated_at": "2026-12-02T15:36:24.455370+00:00"
+    },
+    {
+      "id": "1cfbca5b-342d-4921-a633-734fc39139ab",
+      "type": "code_pattern",
+      "title": "Grafana Tempo in docker-compose.provider.yml",
+      "content": "Decision (2026-12-06): follows github thanhmati/einvoice-backend commit adaf230, adapted: image pinned grafana/tempo:2.9.0 (not latest; other observability images pinned); docker/tempo.yaml wal/blocks paths under /var/tempo so ./docker/docker_data/tempo_data volume persists (upstream used /tmp/tempo). Ports 3200 HTTP, 4317 OTLP gRPC, 4318 OTLP HTTP. No Grafana datasource provisioning, no app-side OpenTelemetry yet.",
+      "summary": null,
+      "tags": [
+        "tempo",
+        "tracing",
+        "otlp",
+        "docker",
+        "observability",
+        "einvoice",
+        "decision"
+      ],
+      "importance": 0.6,
+      "confidence": 0.8,
+      "created_at": "2026-12-06T09:16:43.272271+00:00",
+      "updated_at": "2026-12-06T09:16:43.272389+00:00"
     },
     {
       "id": "6ee774d1-e267-4c6a-9c49-29aa3d0fb87c",

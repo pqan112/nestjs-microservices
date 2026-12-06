@@ -1,6 +1,7 @@
 import { ConfigModule, ConfigService, registerAs } from '@nestjs/config'
 import { ClientsProviderAsyncOptions, Transport } from '@nestjs/microservices'
 import { TCP_SERVICES } from '@common/constants/enum/tcp-service.enum'
+import { TcpTracingSerializer } from '@common/observability/tracing/tcp-tracing.serializer'
 
 export const TCP_CONFIG = 'tcp'
 
@@ -51,7 +52,7 @@ export function TcpProvider(serviceName: TCP_SERVICES): ClientsProviderAsyncOpti
     inject: [ConfigService],
     useFactory: (config: ConfigService) => ({
       transport: Transport.TCP,
-      options: getTcpConfig(config, serviceName),
+      options: { ...getTcpConfig(config, serviceName), serializer: new TcpTracingSerializer() },
     }),
   }
 }

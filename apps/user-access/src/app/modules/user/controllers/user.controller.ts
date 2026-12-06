@@ -3,6 +3,7 @@ import { TCP_REQUEST_MESSAGE } from '@common/constants/enum/tcp-request-message.
 import { ProcessId } from '@common/decorators/process-id.decorator'
 import { RequestParams } from '@common/decorators/request-param.decorator'
 import { TcpLoggingInterceptor } from '@common/interceptors/tcp-logging.interceptor'
+import { TcpTracingInterceptor } from '@common/interceptors/tcp-tracing.interceptor'
 import { CreateUserRequestDto } from '@common/interfaces/gateway/user'
 import { TcpSuccess } from '@common/interfaces/tcp/common/tcp-response.interface'
 import { Controller, UseInterceptors } from '@nestjs/common'
@@ -10,7 +11,7 @@ import { MessagePattern } from '@nestjs/microservices'
 import { UserService } from '../services/user.service'
 
 @Controller()
-@UseInterceptors(TcpLoggingInterceptor)
+@UseInterceptors(TcpLoggingInterceptor, TcpTracingInterceptor)
 export class UserController {
   constructor(private readonly userService: UserService) {}
 

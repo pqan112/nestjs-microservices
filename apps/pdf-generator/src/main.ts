@@ -1,3 +1,5 @@
+// must stay the first import: instrumentations only patch modules loaded after it
+import './tracing'
 import 'reflect-metadata'
 import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'

@@ -2,6 +2,7 @@ import { Controller, UseInterceptors } from '@nestjs/common'
 import { RequestParams } from '@common/decorators/request-param.decorator'
 import { ProcessId } from '@common/decorators/process-id.decorator'
 import { TcpLoggingInterceptor } from '@common/interceptors/tcp-logging.interceptor'
+import { TcpTracingInterceptor } from '@common/interceptors/tcp-tracing.interceptor'
 import { TcpResponse, TcpSuccess } from '@common/interfaces/tcp/common/tcp-response.interface'
 import { MessagePattern } from '@nestjs/microservices'
 import { TCP_REQUEST_MESSAGE } from '@common/constants/enum/tcp-request-message.enum'
@@ -15,7 +16,7 @@ import { InvoiceService } from '../services/invoice.service'
 @Controller()
 export class InvoiceController {
   constructor(private readonly invoiceService: InvoiceService) {}
-  @UseInterceptors(TcpLoggingInterceptor)
+  @UseInterceptors(TcpLoggingInterceptor, TcpTracingInterceptor)
   @MessagePattern(TCP_REQUEST_MESSAGE.INVOICE.CREATE)
   async create(
     @RequestParams() params: CreateInvoiceRequestDto
@@ -24,14 +25,14 @@ export class InvoiceController {
     return TcpSuccess(result)
   }
 
-  @UseInterceptors(TcpLoggingInterceptor)
+  @UseInterceptors(TcpLoggingInterceptor, TcpTracingInterceptor)
   @MessagePattern(TCP_REQUEST_MESSAGE.INVOICE.GET_LIST)
   async findAll(): Promise<TcpResponse<InvoiceResponseDto[]>> {
     const result = await this.invoiceService.findAll()
     return TcpSuccess(result)
   }
 
-  @UseInterceptors(TcpLoggingInterceptor)
+  @UseInterceptors(TcpLoggingInterceptor, TcpTracingInterceptor)
   @MessagePattern(TCP_REQUEST_MESSAGE.INVOICE.UPDATE)
   async update(
     @RequestParams() params: UpdateInvoiceTcpRequest
@@ -40,14 +41,14 @@ export class InvoiceController {
     return TcpSuccess(result)
   }
 
-  @UseInterceptors(TcpLoggingInterceptor)
+  @UseInterceptors(TcpLoggingInterceptor, TcpTracingInterceptor)
   @MessagePattern(TCP_REQUEST_MESSAGE.INVOICE.MARK_PAID)
   async markPaid(@RequestParams() invoiceId: string): Promise<TcpResponse<InvoiceResponseDto>> {
     const result = await this.invoiceService.markPaid(invoiceId)
     return TcpSuccess(result)
   }
 
-  @UseInterceptors(TcpLoggingInterceptor)
+  @UseInterceptors(TcpLoggingInterceptor, TcpTracingInterceptor)
   @MessagePattern(TCP_REQUEST_MESSAGE.INVOICE.SEND)
   async send(
     @RequestParams() params: SendInvoiceTcpRequest,
